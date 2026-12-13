@@ -6,7 +6,6 @@
     --font-sans: Rubik, system-ui, sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
       "Courier New", monospace;
-    --color-black: #000;
     --spacing: 0.25rem;
     --container-2xl: 42rem;
     --container-3xl: 48rem;
@@ -357,9 +356,6 @@
   .rotate-90 {
     rotate: 90deg;
   }
-  .transform {
-    transform: var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);
-  }
   .animate-ping {
     animation: var(--animate-ping);
   }
@@ -682,11 +678,6 @@
     -webkit-backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
     backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
   }
-  .transition {
-    transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to, opacity, box-shadow, transform, translate, scale, rotate, filter, -webkit-backdrop-filter, backdrop-filter, display, content-visibility, overlay, pointer-events;
-    transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
-    transition-duration: var(--tw-duration, var(--default-transition-duration));
-  }
   .transition-colors {
     transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, --tw-gradient-from, --tw-gradient-via, --tw-gradient-to;
     transition-timing-function: var(--tw-ease, var(--default-transition-timing-function));
@@ -712,14 +703,6 @@
     }
     &::selection {
       color: var(--on-acento);
-    }
-  }
-  .backdrop\:bg-black\/60 {
-    &::backdrop {
-      background-color: color-mix(in srgb, #000 60%, transparent);
-      @supports (color: color-mix(in lab, red, red)) {
-        background-color: color-mix(in oklab, var(--color-black) 60%, transparent);
-      }
     }
   }
   .hover\:border-acento {
@@ -1360,6 +1343,76 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+  dialog {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+  dialog[open] {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  dialog::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  dialog[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.6);
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+    }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hover-lift {
+    transition: transform 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  .timeline-line-anim {
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+    transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timeline-line-anim.active {
+    transform: translateX(-50%) scaleY(1);
+  }
+  .timeline-item {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timeline-item-right {
+    transform: translateX(40px);
+  }
+  .timeline-item-left {
+    transform: translateX(-40px);
+  }
+  .timeline-item.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 @keyframes tipear {
   to {
@@ -1456,6 +1509,30 @@
   }
   .bit-card {
     transition: border-color 0.25s ease, transform 0.3s ease;
+  }
+  dialog {
+    transform: scale(0.96);
+  }
+  dialog[open] {
+    transform: scale(1);
+    @starting-style {
+      transform: scale(0.96);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog, dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+  .reveal, .hover-lift, .hover-lift:hover, .timeline-line-anim, .timeline-item {
+    transition: none;
+    transform: none;
+  }
+  .reveal, .timeline-item {
+    opacity: 1;
+  }
+  .timeline-line-anim {
+    transform: translateX(-50%);
   }
 }
 @layer base {
@@ -1607,26 +1684,6 @@
     outline: 1px auto -webkit-focus-ring-color;
   }
 }
-@property --tw-rotate-x {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-rotate-y {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-rotate-z {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-skew-x {
-  syntax: "*";
-  inherits: false;
-}
-@property --tw-skew-y {
-  syntax: "*";
-  inherits: false;
-}
 @property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;
@@ -1724,11 +1781,6 @@
 @layer properties {
   @supports ((-webkit-hyphens: none) and (not (margin-trim: inline))) or ((-moz-orient: inline) and (not (color:rgb(from red r g b)))) {
     *, ::before, ::after, ::backdrop {
-      --tw-rotate-x: initial;
-      --tw-rotate-y: initial;
-      --tw-rotate-z: initial;
-      --tw-skew-x: initial;
-      --tw-skew-y: initial;
       --tw-space-y-reverse: 0;
       --tw-border-style: solid;
       --tw-leading: initial;

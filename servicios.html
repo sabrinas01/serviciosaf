@@ -4,9 +4,11 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <!-- Seguridad: dominios permitidos (ver CLAUDE.md > Seguridad antes de agregar un script o servicio externo) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://www.google.com.ar https://*.g.doubleclick.net https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://www.google.com.ar https://*.g.doubleclick.net https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.google.com https://www.google.com.ar https://*.g.doubleclick.net https://*.clarity.ms https://c.bing.com; connect-src 'self' https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.googletagmanager.com https://*.google.com https://www.google.com.ar https://*.g.doubleclick.net https://*.clarity.ms https://c.bing.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta name="color-scheme" content="light dark"/>
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#d8d8d3"/>
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#2b2b2b"/>
 <!-- Google Analytics (GA4) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-LJFKG629HC"></script>
 <script>
@@ -87,68 +89,13 @@
 }
 </script>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.gstatic.com" rel="preconnect" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <link href="assets/fonts/Fraunces-Soft50.woff2" rel="preload" as="font" type="font/woff2" crossorigin/>
 <link href="assets/css/tailwind.css" rel="stylesheet"/>
 <script src="assets/js/animaciones.js"></script>
-<style>
-  .reveal {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
-  }
-  .reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .hover-lift {
-    transition: transform 0.3s ease;
-  }
-  .hover-lift:hover {
-    transform: translateY(-4px);
-  }
-
-  /* Accesibilidad (el anillo de foco está en src/tailwind.css) */
-  @media (prefers-reduced-motion: reduce) {
-    .reveal, .hover-lift, .hover-lift:hover {
-      transition: none;
-      transform: none;
-    }
-    .reveal {
-      opacity: 1;
-    }
-  }
-</style>
-<script>
-  document.addEventListener("DOMContentLoaded", () => {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-        }
-      });
-    }, { threshold: 0.15 });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  });
-</script>
-<script>
-  function trackEvent(name, params) {
-    if (typeof window.gtag !== "function") return;
-    window.gtag("event", name, params || {});
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    document.querySelectorAll("[data-track]").forEach((el) => {
-      const names = el.dataset.track.split(",");
-      const params = el.dataset.trackParams ? JSON.parse(el.dataset.trackParams) : {};
-      el.addEventListener("click", () => {
-        names.forEach((name) => trackEvent(name, params));
-      });
-    });
-  });
-</script>
+<script defer src="assets/js/sitio.js"></script>
 </head>
 <body class="text-body bg-fondo text-texto selection:bg-acento selection:text-on-acento">
 <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 bit-btn bit-btn-primario bit-btn-md">Saltar al contenido</a>
@@ -156,7 +103,7 @@
 <header class="bg-fondo/90 backdrop-blur-xs border-b border-borde top-0 sticky z-50">
 <div class="max-w-max-width mx-auto px-space-3 md:px-space-4 flex justify-between items-center h-[70px]">
 <a class="text-xl font-bold text-titulo" href="index.html">Sabrina Sanso</a>
-<nav class="hidden md:flex gap-6 items-center">
+<nav class="hidden md:flex gap-6 items-center" aria-label="Principal">
 <a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="index.html" data-track="clic_nav_seccion" data-track-params='{"seccion":"inicio","label":"Inicio"}'>Inicio</a>
 <a class="text-ui text-titulo underline decoration-acento decoration-2 underline-offset-8" href="servicios.html" aria-current="page" data-track="clic_nav_seccion" data-track-params='{"seccion":"servicios","label":"Servicios"}'>Servicios</a>
 <a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="sobre-mi.html" data-track="clic_nav_seccion" data-track-params='{"seccion":"sobre-mi","label":"Sobre Mí"}'>Sobre Mí</a>
@@ -164,32 +111,14 @@
 <a class="hidden md:inline-flex bit-btn bit-btn-primario bit-btn-md" href="#contacto" data-track="clic_header_charlemos" data-track-params='{"location":"sticky_header"}'>Charlemos</a>
 <button type="button" class="md:hidden inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo-elevado transition-colors" aria-controls="menu-mobile" aria-expanded="false" aria-label="Abrir menú" data-menu-toggle><span class="material-symbols-outlined" aria-hidden="true" data-menu-icon>menu</span></button>
 </div>
-<nav id="menu-mobile" class="md:hidden hidden border-t border-borde bg-fondo px-space-3 pb-6" aria-label="Menú principal">
+<nav id="menu-mobile" class="md:hidden hidden border-t border-borde bg-fondo px-space-3 pb-6" aria-label="Principal móvil">
 <a class="block py-3 border-b border-borde/40 text-ui text-texto-suave hover:text-titulo transition-colors" href="index.html" data-track="clic_nav_seccion" data-track-params='{"seccion":"inicio","label":"Inicio","location":"menu_mobile"}'>Inicio</a>
 <a class="block py-3 border-b border-borde/40 text-ui text-titulo underline decoration-acento decoration-2 underline-offset-4" href="servicios.html" aria-current="page" data-track="clic_nav_seccion" data-track-params='{"seccion":"servicios","label":"Servicios","location":"menu_mobile"}'>Servicios</a>
 <a class="block py-3 border-b border-borde/40 text-ui text-texto-suave hover:text-titulo transition-colors" href="sobre-mi.html" data-track="clic_nav_seccion" data-track-params='{"seccion":"sobre-mi","label":"Sobre Mí","location":"menu_mobile"}'>Sobre Mí</a>
 <a class="mt-5 flex bit-btn bit-btn-primario bit-btn-md" href="#contacto" data-track="clic_header_charlemos" data-track-params='{"location":"menu_mobile"}'>Charlemos</a>
 </nav>
-<script>
-  (() => {
-    const btn = document.querySelector("[data-menu-toggle]");
-    const menu = document.getElementById("menu-mobile");
-    const icon = btn.querySelector("[data-menu-icon]");
-    const setOpen = (open) => {
-      menu.classList.toggle("hidden", !open);
-      btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
-      icon.textContent = open ? "close" : "menu";
-    };
-    btn.addEventListener("click", () => setOpen(menu.classList.contains("hidden")));
-    menu.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && !menu.classList.contains("hidden")) { setOpen(false); btn.focus(); }
-    });
-  })();
-</script>
 </header>
-<main id="contenido">
+<main id="contenido" tabindex="-1">
 <!-- Servicios: 3 etapas modulares -->
 <section class="pt-section-v pb-space-4 px-space-3 md:px-space-4 bit-bg-puntos reveal active scroll-mt-[70px]" id="servicios">
 <div class="max-w-max-width mx-auto grid gap-space-3">
@@ -224,7 +153,7 @@
 <p class="bit-check-title">Entregable</p>
 <p class="text-body text-texto">Informe de diagnóstico inicial</p>
 </div>
-<button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" data-modal-open="modal-etapa-01" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"01"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
+<button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" command="show-modal" commandfor="modal-etapa-01" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"01"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
 </article>
 <!-- Etapa 02 -->
 <article class="bit-card flex flex-col hover-lift hover:border-acento">
@@ -243,7 +172,7 @@
 <p class="bit-check-title">Entregable</p>
 <p class="text-body text-texto">Base de documentación funcional que el equipo consulta y actualiza</p>
 </div>
-<button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" data-modal-open="modal-etapa-02" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"02"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
+<button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" command="show-modal" commandfor="modal-etapa-02" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"02"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
 </article>
 <!-- Etapa 03 -->
 <article class="bit-card flex flex-col hover-lift hover:border-acento">
@@ -261,14 +190,14 @@
 <p class="bit-check-title">Entregable</p>
 <p class="text-body text-texto">Documentación general del producto</p>
 </div>
-<button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" data-modal-open="modal-etapa-03" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"03"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
+<button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" command="show-modal" commandfor="modal-etapa-03" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"03"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
 </article>
 </div>
 </section>
 <!-- Detalle de cada etapa (modales) -->
-<dialog id="modal-etapa-01" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg backdrop:bg-black/60" aria-labelledby="modal-etapa-01-titulo">
+<dialog id="modal-etapa-01" closedby="any" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg" aria-labelledby="modal-etapa-01-titulo">
 <div class="relative grid gap-space-3 p-space-3 md:p-space-4">
-<button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" data-modal-close><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+<button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" command="close" commandfor="modal-etapa-01"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 <header class="grid gap-space-1 pr-12">
 <div class="flex flex-wrap items-center gap-space-1"><p class="bit-eyebrow"><span class="bit-num">01</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">72 hs hábiles</span></div>
 <h2 id="modal-etapa-01-titulo" class="font-fraunces text-h2 text-titulo">Diagnóstico funcional</h2>
@@ -295,12 +224,12 @@
 <h3 class="bit-check-title">Por ejemplo</h3>
 <p class="text-body text-texto-suave">Un flujo de pagos que solo entiende una persona, o una regla de negocio que vive en el código y en ningún otro lado.</p>
 </div>
-<a class="bit-btn bit-btn-cta bit-btn-lg justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_01"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión</a>
+<a class="bit-btn bit-btn-cta bit-btn-lg justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_01"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </dialog>
-<dialog id="modal-etapa-02" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg backdrop:bg-black/60" aria-labelledby="modal-etapa-02-titulo">
+<dialog id="modal-etapa-02" closedby="any" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg" aria-labelledby="modal-etapa-02-titulo">
 <div class="relative grid gap-space-3 p-space-3 md:p-space-4">
-<button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" data-modal-close><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+<button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" command="close" commandfor="modal-etapa-02"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 <header class="grid gap-space-1 pr-12">
 <div class="flex flex-wrap items-center gap-space-1"><p class="bit-eyebrow"><span class="bit-num">02</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">2 semanas</span></div>
 <h2 id="modal-etapa-02-titulo" class="font-fraunces text-h2 text-titulo">Documentación básica</h2>
@@ -328,12 +257,12 @@
 <h3 class="bit-check-title">Por ejemplo</h3>
 <p class="text-body text-texto-suave">Que alguien que entra al equipo entienda cómo funciona el alta de usuarios leyendo la documentación, sin pedirle a nadie que se lo explique.</p>
 </div>
-<a class="bit-btn bit-btn-cta bit-btn-lg justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_02"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión</a>
+<a class="bit-btn bit-btn-cta bit-btn-lg justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_02"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </dialog>
-<dialog id="modal-etapa-03" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg backdrop:bg-black/60" aria-labelledby="modal-etapa-03-titulo">
+<dialog id="modal-etapa-03" closedby="any" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg" aria-labelledby="modal-etapa-03-titulo">
 <div class="relative grid gap-space-3 p-space-3 md:p-space-4">
-<button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" data-modal-close><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
+<button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" command="close" commandfor="modal-etapa-03"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 <header class="grid gap-space-1 pr-12">
 <div class="flex flex-wrap items-center gap-space-1"><p class="bit-eyebrow"><span class="bit-num">03</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">4 semanas</span></div>
 <h2 id="modal-etapa-03-titulo" class="font-fraunces text-h2 text-titulo">Documentación complementaria</h2>
@@ -360,24 +289,9 @@
 <h3 class="bit-check-title">Por ejemplo</h3>
 <p class="text-body text-texto-suave">Una pantalla que muestra un dato distinto al que se guarda, o un proceso que soporte resuelve a mano todas las semanas.</p>
 </div>
-<a class="bit-btn bit-btn-cta bit-btn-lg justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_03"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión</a>
+<a class="bit-btn bit-btn-cta bit-btn-lg justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_03"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </dialog>
-<script>
-  (() => {
-    document.querySelectorAll("[data-modal-open]").forEach((btn) => {
-      const dialog = document.getElementById(btn.dataset.modalOpen);
-      btn.addEventListener("click", () => dialog.showModal());
-      /* Al cerrar, el foco vuelve al botón que abrió el modal. */
-      dialog.addEventListener("close", () => btn.focus());
-    });
-    document.querySelectorAll("dialog").forEach((dialog) => {
-      dialog.querySelector("[data-modal-close]").addEventListener("click", () => dialog.close());
-      /* Un clic en el fondo oscuro, fuera del contenido, cierra el modal. */
-      dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
-    });
-  })();
-</script>
 <!-- CTA -->
 <section class="py-section-v px-space-3 md:px-space-4 border-t border-borde reveal active scroll-mt-[70px]" id="contacto">
 <div class="max-w-max-width mx-auto">
@@ -386,7 +300,7 @@
 <h2 class="font-fraunces text-h2 text-gris-arena">¿Tu equipo necesita esto? Charlemos.</h2>
 <p class="text-body text-gris-arena max-w-[560px]">Agendá una reunión de 30 minutos, sin costo, y vemos juntos por dónde empezar.</p>
 </div>
-<a class="bit-btn bit-btn-claro bit-btn-lg justify-self-stretch md:justify-self-end" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"cta_agenda_button"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión</a>
+<a class="bit-btn bit-btn-claro bit-btn-lg justify-self-stretch md:justify-self-end" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"cta_agenda_button"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </div>
 </section>

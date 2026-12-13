@@ -300,6 +300,84 @@
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
+
+  /* Modales nativos: evita que el scroll dentro del modal o su backdrop mueva la página detrás. */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  /* Transición de entrada/salida en top-layer para <dialog> (ver Modern Web Guidance). */
+  dialog {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+  }
+  dialog[open] {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  dialog::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    transition-property: background-color, display, overlay;
+    transition-duration: 0.25s;
+    transition-timing-function: ease-out;
+    transition-behavior: allow-discrete;
+  }
+  dialog[open]::backdrop {
+    background-color: rgb(0 0 0 / 0.6);
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+    }
+  }
+
+  /* Utilidades compartidas de aparición y elevación al hover. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hover-lift {
+    transition: transform 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Línea de tiempo de Sobre Mí: translateX(-50%) centra la línea sobre los puntos. */
+  .timeline-line-anim {
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+    transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timeline-line-anim.active {
+    transform: translateX(-50%) scaleY(1);
+  }
+  .timeline-item {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .timeline-item-right {
+    transform: translateX(40px);
+  }
+  .timeline-item-left {
+    transform: translateX(-40px);
+  }
+  .timeline-item.active {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 /*
@@ -375,4 +453,36 @@
   .bit-btn:hover .flecha,
   a:hover > .flecha { transform: translateX(3px); }
   .bit-card { transition: border-color 0.25s ease, transform 0.3s ease; }
+
+  dialog {
+    transform: scale(0.96);
+  }
+  dialog[open] {
+    transform: scale(1);
+    @starting-style {
+      transform: scale(0.96);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 0.1s;
+  }
+  .reveal,
+  .hover-lift,
+  .hover-lift:hover,
+  .timeline-line-anim,
+  .timeline-item {
+    transition: none;
+    transform: none;
+  }
+  .reveal,
+  .timeline-item {
+    opacity: 1;
+  }
+  .timeline-line-anim {
+    transform: translateX(-50%);
+  }
 }
