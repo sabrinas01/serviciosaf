@@ -355,29 +355,6 @@
     transform: translateY(-4px);
   }
 
-  /* Línea de tiempo de Sobre Mí: translateX(-50%) centra la línea sobre los puntos. */
-  .timeline-line-anim {
-    transform: translateX(-50%) scaleY(0);
-    transform-origin: top;
-    transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .timeline-line-anim.active {
-    transform: translateX(-50%) scaleY(1);
-  }
-  .timeline-item {
-    opacity: 0;
-    transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .timeline-item-right {
-    transform: translateX(40px);
-  }
-  .timeline-item-left {
-    transform: translateX(-40px);
-  }
-  .timeline-item.active {
-    opacity: 1;
-    transform: translateX(0);
-  }
 }
 
 /*
@@ -391,23 +368,6 @@
 @keyframes fluir { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Entrada: sube y aparece, en cascada según --i. */
-  .js-anim [data-anim],
-  .js-anim [data-anim-grupo] > * {
-    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
-      border-color 0.25s ease;
-    transition-delay: calc(var(--i, 0) * 90ms);
-  }
-  .js-anim [data-anim='subir']:not(.en-vista),
-  .js-anim [data-anim-grupo] > :not(.en-vista) {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  .js-anim [data-anim='aparecer']:not(.en-vista) {
-    opacity: 0;
-    transform: scale(0.97);
-  }
-
   /* La raya del antetítulo numerado crece. */
   .js-anim [data-anim] .bit-eyebrow-rule,
   .js-anim .bit-eyebrow[data-anim] .bit-eyebrow-rule {
@@ -472,17 +432,82 @@
   }
   .reveal,
   .hover-lift,
-  .hover-lift:hover,
-  .timeline-line-anim,
-  .timeline-item {
+  .hover-lift:hover {
     transition: none;
     transform: none;
   }
-  .reveal,
-  .timeline-item {
+  .reveal {
     opacity: 1;
   }
-  .timeline-line-anim {
-    transform: translateX(-50%);
-  }
 }
+
+/*
+  Papelería (diseño aprobado en el artifact): notas, washi, broches, diagramas,
+  cuaderno de etapas y pie. Va sin capa para ganarle a las utilidades.
+*/
+.ss-nota.bit-card{background:#F6E9A8;border:0;border-radius:2px 2px 16px 2px;box-shadow:0 1px 2px rgba(15,54,39,.14),0 12px 16px -12px rgba(15,54,39,.5);padding-top:32px;position:relative}
+.ss-nota.bit-card p,.ss-nota.bit-card .text-texto{color:#2B2B2B}
+.ss-menta.bit-card{background:#CFE8DB}
+.ss-g1{transform:rotate(-1.2deg)}.ss-g2{transform:rotate(.9deg)}.ss-g3{transform:rotate(-.5deg)}
+.ss-foto::before,.ss-foto::after{content:"";position:absolute;width:88px;height:22px;background:repeating-linear-gradient(45deg,rgba(54,126,109,.6) 0 6px,rgba(54,126,109,.38) 6px 12px);z-index:2;pointer-events:none}
+.ss-foto::before{top:-6px;left:-28px;transform:rotate(-42deg)}
+.ss-foto::after{top:-6px;right:-28px;transform:rotate(42deg)}
+.ss-clip{position:absolute;top:-18px;right:24px;width:22px;height:52px;color:var(--acento);z-index:3}
+.ss-diagrama{position:relative;display:grid;justify-items:center;gap:8px;padding:24px 16px;border:1px solid var(--borde);border-radius:4px;background-color:var(--fondo-elevado);background-image:linear-gradient(var(--grilla) 1px,transparent 1px),linear-gradient(90deg,var(--grilla) 1px,transparent 1px);background-size:16px 16px}
+.ss-nodo{background:var(--fondo-elevado);border:2px solid var(--titulo);border-radius:8px;padding:8px 16px;text-align:center;color:var(--titulo);overflow-wrap:anywhere}
+.ss-decision{border-color:var(--acento);border-radius:999px;font-weight:700}
+.ss-baja{width:2px;height:16px;background:var(--titulo)}
+.ss-ramas{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}
+.ss-rama{display:grid;justify-items:center;gap:8px;border-top:2px solid var(--titulo);padding-top:8px}
+.ss-clip.ss-izq{right:auto;left:20px;transform:rotate(-8deg)}
+.ss-broche{position:absolute;top:-22px;left:50%;margin-left:-28px;width:56px;height:44px;z-index:3;pointer-events:none}
+.ss-clase.bit-card{padding:0;gap:0;border:2px solid var(--titulo);border-radius:4px;position:relative}
+.ss-clase>*{margin:0;padding:12px 16px}
+.ss-clase>.ss-cab{border-bottom:2px solid var(--titulo);text-align:center}
+.ss-estereo{display:block;font-size:14px;color:var(--texto-suave)}
+.ss-uml{display:grid;justify-items:center;gap:0}
+.ss-uml .ss-clase{width:100%}
+.ss-hereda{display:block;width:0;height:0;border:9px solid transparent;border-bottom:14px solid var(--titulo);border-top:0}
+.ss-union{width:2px;height:24px;background:var(--titulo)}
+.ss-hijas{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;position:relative;padding-top:24px}
+.ss-hijas::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:var(--titulo)}
+.ss-hija{position:relative;display:grid}
+.ss-hija::before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:24px;background:var(--titulo)}
+.ss-asocia{width:2px;height:32px;border-left:2px dashed var(--titulo)}
+.ss-pie{display:grid;gap:40px 24px;grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+.ss-pie-marca{grid-column:1/-1;display:grid;gap:8px;align-content:start}
+@media (min-width:768px){.ss-pie{grid-template-columns:2fr 1fr 1fr 1fr}.ss-pie-marca{grid-column:auto}}
+.ss-pie ul{list-style:none;margin:0;padding:0;display:grid;justify-items:start}
+.ss-pie li a{display:inline-flex;align-items:center;min-height:44px}
+.ss-pie-titulo{margin:0;font-weight:700;color:var(--titulo);border-bottom:2px solid var(--titulo);padding-bottom:8px}
+.ss-pie p{margin:0}
+header>div.max-w-max-width,footer>div.max-w-max-width{max-width:1120px}
+.ss-hereda{display:block;position:relative;width:18px;height:14px;background:var(--titulo);clip-path:polygon(50% 0,100% 100%,0 100%)}.ss-hereda::after{content:"";position:absolute;inset:3px 3px 2px;background:var(--fondo);clip-path:polygon(50% 0,100% 100%,0 100%)}.ss-uml .ss-union,.ss-uml .ss-hija::before{background:none;width:0;border-left:2px dashed var(--titulo)}.ss-uml .ss-hijas::before{background:none;height:0;border-top:2px dashed var(--titulo)}
+.ss-cuaderno{display:grid;position:relative;padding-top:8px}
+.ss-anillos{position:absolute;top:-2px;left:0;right:0;height:28px;z-index:6;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 21px,var(--texto-suave) 21px 27px,transparent 27px 32px);-webkit-mask:linear-gradient(#000 0 0);border-radius:3px}
+.ss-pagina.bit-card{border:2px solid var(--titulo);border-radius:4px 4px 12px 12px;padding-top:40px;background-color:var(--fondo-elevado);background-image:radial-gradient(circle,var(--fondo) 0 5px,var(--titulo) 5px 6px,transparent 6.5px);background-size:32px 16px;background-repeat:repeat-x;background-position:8px 10px;box-shadow:4px 4px 0 -1px var(--fondo-elevado),4px 4px 0 1px var(--borde),8px 8px 0 -1px var(--fondo-elevado),8px 8px 0 1px var(--borde)}
+.ss-pagina h2{border-bottom:2px solid var(--titulo);padding-bottom:16px}
+.ss-actual{z-index:2}
+.ss-oculta{visibility:hidden}
+.ss-arranca{z-index:5;pointer-events:none;transform-origin:100% 0;animation:ss-arrancar .75s cubic-bezier(.5,0,.8,.4) forwards;clip-path:polygon(0 22px,5% 30px,10% 20px,17% 29px,24% 19px,31% 31px,38% 21px,46% 28px,53% 18px,61% 30px,68% 22px,76% 29px,83% 19px,90% 30px,95% 21px,100% 27px,100% 100%,0 100%)}
+@keyframes ss-arrancar{25%{transform:translateY(6px) rotate(-3deg);opacity:1}100%{transform:translate(-64px,360px) rotate(-16deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ss-arranca{animation:none;visibility:hidden}}
+.ss-indice{display:grid;gap:8px;align-content:start}
+.ss-indice button{font:inherit;text-align:left;min-height:44px;padding:8px 16px;border:1px solid var(--borde);border-radius:8px;background:var(--fondo-elevado);color:var(--texto);cursor:pointer}
+.ss-indice button[aria-pressed="true"]{border:2px solid var(--titulo);color:var(--titulo);font-weight:700}
+/* El cuaderno apila las hojas solo cuando sitio.js lo activa: sin JS se ven las tres. */
+.ss-cuaderno{gap:24px}
+.ss-cuaderno.es-interactivo{gap:0}
+.es-interactivo .ss-pagina{grid-area:1/1}
+.ss-indice[hidden],.ss-controles[hidden]{display:none}
+.ss-broche.ss-broche-modal{top:-4px}
+/* Ganchitos: se colocan cuando animaciones.js les pone .en-vista. */
+@media (prefers-reduced-motion:no-preference){
+.js-anim .ss-broche:not(.en-vista),.js-anim .ss-clip:not(.en-vista){opacity:0}
+.js-anim .ss-broche.en-vista{animation:ss-colocar 1.3s ease-out both;transform-origin:50% 100%}
+.js-anim .ss-broche.en-vista .ss-asa{animation:ss-apretar 1.3s ease-in-out both;transform-origin:28px 22px}
+.js-anim .ss-clip.en-vista{animation:ss-deslizar .9s ease-out 1.1s both}
+}
+@keyframes ss-colocar{0%{opacity:0;transform:translate(12px,-32px) rotate(-18deg)}25%{opacity:1}55%{opacity:1;transform:translate(0,-10px) rotate(-3deg)}72%{transform:translate(0,3px)}84%{transform:translate(0,-1px) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes ss-apretar{0%,58%{transform:scale(.5,1.15)}78%{transform:scale(1.1,.95)}100%{transform:none}}
+@keyframes ss-deslizar{0%{opacity:0;transform:translate(8px,-36px) rotate(16deg)}30%{opacity:1}72%{opacity:1;transform:translateY(4px) rotate(-2deg)}100%{opacity:1;transform:none}}

@@ -32,8 +32,8 @@ Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas
 
 | Archivo | Contenido |
 | --- | --- |
-| `index.html` | Inicio: hero con foto, problemas frecuentes "lo que suele pasar" (6 tarjetas), "el puente técnico" antes/después, CTA |
-| `servicios.html` | Sección `#servicios`: 3 etapas contratables por separado (Diagnóstico funcional, Documentación básica, Documentación complementaria), cada una con su plazo (72 hs hábiles, 2 y 4 semanas), su entregable y un botón "Ver detalle" que abre un modal (`<dialog>` nativo) con descripción, qué incluye, ejemplo y CTA a la agenda. Sección "Un caso real" (proyecto propio, con 4 cards: regla, práctica, impacto y estado). CTA |
+| `index.html` | Inicio: hero con foto, problemas frecuentes "lo que suele pasar" (6 notas, rotuladas "Equipo" o "Producto"), "el puente técnico" antes/después (nota adhesiva y diagrama de flujo), CTA |
+| `servicios.html` | Sección `#servicios`: 3 etapas contratables por separado (Diagnóstico funcional, Documentación básica, Documentación complementaria), presentadas como hojas de un cuaderno con índice (ver JavaScript compartido), cada una con su plazo (72 hs hábiles, 2 y 4 semanas), su entregable y un botón "Ver detalle" que abre un modal (`<dialog>` nativo) con descripción, qué incluye, ejemplo y CTA a la agenda. Sección "Un caso real" (proyecto propio, como diagrama de clases: la regla, sus dos implementaciones y una nota con impacto y estado). CTA |
 | `politica-de-privacidad.html` | Política de privacidad (qué recolectan GA4 y Clarity, cookies, terceros, derechos según la Ley 25.326). Se enlaza desde el footer de todas las páginas. Sin JSON-LD ni CTA |
 | `sobre-mi.html` | Bio en `#sobre-mi` con `assets/perfil-sabrina.png`, línea de tiempo profesional en `#timeline-section` (2021–2025, más una card destacada "Hoy"). Sin CTA |
 
@@ -52,9 +52,9 @@ No hay includes ni parciales. Cada página tiene su propia copia completa de:
 
 - `<title>`, description, keywords, `og:*`, `twitter:*` y `canonical`.
 - La navegación: el link de la página actual lleva `class="text-secondary ..."` y `aria-current="page"`, y los demás llevan las clases `text-on-surface-variant hover:text-secondary`.
-- `sobre-mi.html` tiene la línea de tiempo (`#timeline-section`), que `sitio.js` anima de forma escalonada.
+- `sobre-mi.html` tiene la línea de tiempo (`#timeline-section`).
 - Inicio, Servicios y Sobre Mí repiten el mismo bloque JSON-LD; la política de privacidad no lo tiene.
-- La política de privacidad no marca ningún link del nav como activo. En el footer, su link "Privacidad" lleva `aria-current="page"`.
+- La política de privacidad no marca ningún link del nav como activo. En el footer, su link "Política de privacidad" lleva `aria-current="page"`.
 
 **Si agregás o cambiás qué datos se recolectan** (una herramienta de medición nueva, un formulario, cookies nuevas), actualizá `politica-de-privacidad.html` y su fecha de "Última actualización".
 
@@ -79,6 +79,7 @@ El sitio sigue el design system **bitacorait** (Manual de Marca v4.1): <https://
   - Las secciones van numeradas (`01`, `02`) en el antetítulo.
   - Las secciones alternan fondo de puntos (`bit-bg-puntos`) y fondo liso. Nunca va grilla detrás de una `bit-card`.
   - Hay como máximo una Terminal por página.
+- **Papelería:** notas (`ss-nota`, `ss-menta`), washi (`ss-foto`, solo en la foto), broche (`ss-broche`), clip (`ss-clip`), diagramas (`ss-diagrama`, `ss-uml`), cuaderno (`ss-cuaderno`) y pie (`ss-pie`). Están al final de `src/tailwind.css`, sin capa. Los ganchitos se usan poco: el paso de la nota suelta al diagrama es lo que tiene que destacarse.
   - El texto va alineado a la izquierda.
 
 Los componentes del design system son de React. Acá se escriben en HTML con las mismas clases, que están definidas en `@layer components` de `src/tailwind.css`:
@@ -96,19 +97,21 @@ Los componentes del design system son de React. Acá se escriben en HTML con las
 
 ## JavaScript compartido
 
-`assets/js/sitio.js` se carga con `defer` en las 4 páginas y maneja el menú de celular, el tracking, la aparición de `.reveal` y de la línea de tiempo, y un reemplazo para los modales en navegadores que no tienen `command` ni `closedby`.
+`assets/js/sitio.js` se carga con `defer` en las 4 páginas y maneja el menú de celular, el tracking, la aparición de `.reveal`, un reemplazo para los modales en navegadores que no tienen `command` ni `closedby`, y el cuaderno de etapas de Servicios (índice, "Arrancar hoja" y contador). Sin JavaScript, las tres etapas se ven una debajo de la otra.
 
 ## Animaciones
 
 `assets/js/animaciones.js` se carga en el `<head>` de las 4 páginas. Le agrega la clase `.en-vista` a cada elemento con `data-anim` cuando entra en pantalla. El CSS de las animaciones está al final de `src/tailwind.css`.
 
-- **Entrada:** `data-anim="subir"` (sube y aparece) o `data-anim="aparecer"` (aparece con una leve escala). En un contenedor con `data-anim-grupo`, sus hijos se animan en cascada.
+- **Secciones quietas:** ninguna sección ni card entra animada. `data-anim` queda solo como disparador de los detalles de abajo, así se destacan los ganchitos.
 - **Raya del antetítulo:** la raya de `bit-eyebrow` crece cuando el antetítulo o su contenedor tiene `data-anim`.
 - **Dibujos:**
   - `.subrayar` subraya en acento (el "¿Quién sabe qué se rompe?" del hero).
   - Se dibuja de izquierda a derecha.
 - **Terminal:** con `data-anim="terminal"`, las líneas se "tipean" una por una. El cursor (`bit-term-cursor`) parpadea 4 veces al final.
 - **Checklist:** con `data-anim="check"` (lo pone `checklist()` en las cards y en los modales), las casillas aparecen y se dibuja el tilde, en orden.
+- **Ganchitos:** el broche (`ss-broche`) y el clip (`ss-clip`) llevan `data-anim="gancho"` y se colocan como a mano al entrar en pantalla.
+- **Cuaderno:** al cambiar de etapa, la hoja se arranca y cae (0,75 s). Con "reducir movimiento", cambia sin animación.
 - **Flecha del puente:** `.flecha-puente` hace fluir su línea punteada 4 veces.
 - **Hover:** los botones `bit-btn` se levantan 1px, la flecha `<span class="flecha">→</span>` avanza 3px y las tarjetas con `hover:border-acento` cambian el borde.
 
@@ -116,7 +119,7 @@ Reglas que hay que mantener:
 
 - Todo el estado inicial oculto está dentro de `@media (prefers-reduced-motion: no-preference)` y depende de la clase `.js-anim`, que pone el script. Con "reducir movimiento" activado, o sin JavaScript, la página se ve quieta y completa.
 - Ninguna animación dura más de 5 segundos ni se repite sin fin (criterio 2.2.2).
-- Si agregás una sección, marcá sus bloques con `data-anim` o `data-anim-grupo` en lugar de escribir otra animación.
+- Si agregás una sección, no le pongas animación de entrada. `data-anim` se usa solo para disparar un detalle puntual.
 
 Clases propias definidas en `src/tailwind.css`:
 
@@ -132,7 +135,7 @@ El PRD exige WCAG 2.1 AA. Las 4 páginas pasan axe-core sin violaciones, en los 
 - Las flechas decorativas en los links van como `<span aria-hidden="true">→</span>`.
 - Los títulos no saltan niveles: un `h1` por página, después `h2` y `h3`. Los antetítulos (`bit-eyebrow`) son párrafos, no títulos.
 - Las animaciones infinitas (`animate-ping`, `animate-pulse`) se limitan con `[animation-iteration-count:N]` para que terminen antes de 5 segundos (criterio 2.2.2), y llevan `motion-reduce:animate-none`.
-- El CSS respeta `prefers-reduced-motion`: `.reveal`, `.hover-lift` y la trayectoria se muestran sin transición.
+- El CSS respeta `prefers-reduced-motion`: `.reveal` y `.hover-lift` se muestran sin transición.
 - El foco de teclado es un anillo de 2px en `foco`, separado 2px del elemento (`:focus-visible` en `src/tailwind.css`). Dentro del CTA pasa a gris arena.
 - Si un link tiene `aria-label`, este incluye el texto visible (por ejemplo "Email: enviar correo…"), por el criterio 2.5.3.
 
@@ -156,7 +159,7 @@ El PRD exige WCAG 2.1 AA. Las 4 páginas pasan axe-core sin violaciones, en los 
   - `clic_timeline_charlemos` (solo en sobre-mi, card "Hoy")
   - `clic_rrss` con `{ red: linkedin|instagram|github|email, location: sobre_mi_bio }`: botones de redes debajo de la bio de sobre-mi. Las URLs son las mismas del footer; si cambia una, cambiala en los dos lugares. El link `@bitacorait` bajo el nombre envía el mismo evento con `location: sobre_mi_nombre`.
   - `clic_hero_charlemos` y `clic_hero_servicios` (solo en index)
-  - `clic_agendar_reunion`: botón "AGENDAR REUNIÓN" del CTA, que abre `https://calendar.notion.so/meet/sabrysanscaadas/bitacorait` en otra pestaña. Es la métrica de conversión del PRD. Todos los botones "Charlemos" también lo envían, además de su propio evento. Los modales de servicios usan el mismo evento con `location: modal_etapa_01|02|03`.
+  - `clic_agendar_reunion`: botón "Agendar 30 min sin costo" del CTA, que abre `https://calendar.notion.so/meet/sabrysanscaadas/bitacorait` en otra pestaña. Es la métrica de conversión del PRD. Todos los botones "Charlemos" también lo envían, además de su propio evento. Los modales de servicios usan el mismo evento con `location: modal_etapa_01|02|03`.
   - `clic_ver_detalle_etapa` con `{ etapa: 01|02|03 }`: botón "Ver detalle" de cada card de servicios.
 - Los modales de servicios son `<dialog>` abiertos con `showModal()`: el navegador ya maneja el foco y el cierre con Escape. Si cambiás el plazo, el entregable o lo que incluye una etapa, cambialo en la card y en su modal.
 - El CTA `#contacto` solo está en `index.html` y `servicios.html`. `sobre-mi.html` no tiene; sus botones "Charlemos" van directo a la agenda, como en el resto del sitio.

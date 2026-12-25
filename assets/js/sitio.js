@@ -2,7 +2,8 @@
   Comportamiento compartido del sitio:
   - Menú móvil accesible
   - Seguimiento declarativo de eventos (GA4)
-  - Aparición de secciones (.reveal) y línea de tiempo (#timeline-section)
+  - Aparición de secciones (.reveal)
+  - Cuaderno de etapas de Servicios
   - Fallbacks progresivos para <dialog> (commandfor/command y closedby="any")
 */
 (() => {
@@ -54,21 +55,11 @@
   };
 
   const initReveal = () => {
-    const targets = document.querySelectorAll(".reveal, #timeline-section");
+    const targets = document.querySelectorAll(".reveal");
     if (!targets.length) return;
 
     const activate = (el) => {
       el.classList.add("active");
-      if (el.id === "timeline-section") {
-        const line = el.querySelector(".timeline-line-anim");
-        if (line) line.classList.add("active");
-
-        el.querySelectorAll(".timeline-item").forEach((item, index) => {
-          setTimeout(() => {
-            item.classList.add("active");
-          }, 600 + index * 400);
-        });
-      }
     };
 
     if (!("IntersectionObserver" in window)) {
@@ -89,6 +80,54 @@
     );
 
     targets.forEach((el) => observer.observe(el));
+  };
+
+  const initCuaderno = () => {
+    const cuaderno = document.querySelector(".ss-cuaderno");
+    if (!cuaderno) return;
+
+    const hojas = [...cuaderno.querySelectorAll(".ss-pagina")];
+    const indice = document.querySelector(".ss-indice");
+    const controles = document.querySelector(".ss-controles");
+    const siguiente = controles.querySelector("[data-siguiente]");
+    const numero = controles.querySelector("[data-numero]");
+    let actual = 0;
+    let arrancando = false;
+
+    const mostrar = (n) => {
+      hojas.forEach((hoja, i) => {
+        hoja.classList.toggle("ss-actual", i === n);
+        hoja.classList.toggle("ss-oculta", i !== n && !hoja.classList.contains("ss-arranca"));
+      });
+      indice.querySelectorAll("[data-hoja]").forEach((b) => {
+        b.setAttribute("aria-pressed", String(Number(b.dataset.hoja) === n));
+      });
+      numero.textContent = n + 1;
+      siguiente.textContent = n === hojas.length - 1 ? "Volver a la primera hoja" : "Arrancar hoja y ver la siguiente";
+    };
+
+    const ir = (n) => {
+      if (n === actual || arrancando) return;
+      const vieja = hojas[actual];
+      actual = n;
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        arrancando = true;
+        vieja.classList.add("ss-arranca");
+        setTimeout(() => {
+          arrancando = false;
+          vieja.classList.remove("ss-arranca");
+          mostrar(actual);
+        }, 750);
+      }
+      mostrar(actual);
+    };
+
+    cuaderno.classList.add("es-interactivo");
+    indice.hidden = false;
+    controles.hidden = false;
+    indice.querySelectorAll("[data-hoja]").forEach((b) => b.addEventListener("click", () => ir(Number(b.dataset.hoja))));
+    siguiente.addEventListener("click", () => ir((actual + 1) % hojas.length));
+    mostrar(0);
   };
 
   const initDialogFallbacks = () => {
@@ -130,5 +169,6 @@
     initTracking();
     initReveal();
     initDialogFallbacks();
+    initCuaderno();
   });
 })();

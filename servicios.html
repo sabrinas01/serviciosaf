@@ -130,9 +130,13 @@
 </div>
 </section>
 <section class="pt-space-4 pb-section-v px-space-3 md:px-space-4 reveal active" aria-label="Etapas">
-<div class="max-w-max-width mx-auto grid md:grid-cols-3 gap-space-3" data-anim-grupo>
+<div class="max-w-max-width mx-auto grid md:grid-cols-12 gap-space-4">
+<div class="md:col-span-4 ss-indice" role="group" hidden aria-label="Elegir etapa"><button type="button" aria-pressed="true" data-hoja="0">01 · Diagnóstico funcional <span class="text-small text-texto-suave">(72 hs hábiles)</span></button><button type="button" aria-pressed="false" data-hoja="1">02 · Documentación básica <span class="text-small text-texto-suave">(2 semanas)</span></button><button type="button" aria-pressed="false" data-hoja="2">03 · Documentación complementaria <span class="text-small text-texto-suave">(4 semanas)</span></button></div>
+<div class="md:col-span-8 md:col-start-5 md:row-start-1 grid gap-space-3 content-start">
+<div class="ss-cuaderno">
+<span class="ss-anillos" aria-hidden="true"></span>
 <!-- Etapa 01 -->
-<article class="bit-card flex flex-col hover-lift hover:border-acento">
+<article class="bit-card ss-pagina flex flex-col">
 <div class="flex flex-wrap items-center justify-between gap-space-1"><p class="bit-eyebrow"><span class="bit-num">01</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">72 hs hábiles</span></div>
 <h2 class="font-fraunces text-h2 text-titulo">Diagnóstico funcional</h2>
 <p class="text-body text-texto">Relevo cómo funciona el producto hoy: qué ve el usuario, qué reglas hay detrás y qué dependencias existen. Marco los puntos críticos.</p>
@@ -150,7 +154,7 @@
 <button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" command="show-modal" commandfor="modal-etapa-01" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"01"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
 </article>
 <!-- Etapa 02 -->
-<article class="bit-card flex flex-col hover-lift hover:border-acento">
+<article class="bit-card ss-pagina flex flex-col">
 <div class="flex flex-wrap items-center justify-between gap-space-1"><p class="bit-eyebrow"><span class="bit-num">02</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">2 semanas</span></div>
 <h2 class="font-fraunces text-h2 text-titulo">Documentación básica</h2>
 <p class="text-body text-texto">Documento funcionalidades, reglas de negocio y flujos principales, en un formato que el equipo entiende sin preguntarme.</p>
@@ -169,7 +173,7 @@
 <button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" command="show-modal" commandfor="modal-etapa-02" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"02"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
 </article>
 <!-- Etapa 03 -->
-<article class="bit-card flex flex-col hover-lift hover:border-acento">
+<article class="bit-card ss-pagina flex flex-col">
 <div class="flex flex-wrap items-center justify-between gap-space-1"><p class="bit-eyebrow"><span class="bit-num">03</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">4 semanas</span></div>
 <h2 class="font-fraunces text-h2 text-titulo">Documentación complementaria</h2>
 <p class="text-body text-texto">Completo la documentación y dejo anotadas las inconsistencias y la deuda técnica que hoy nadie tiene registradas.</p>
@@ -187,10 +191,14 @@
 <button type="button" class="bit-btn bit-btn-secundario bit-btn-md self-start" aria-haspopup="dialog" command="show-modal" commandfor="modal-etapa-03" data-track="clic_ver_detalle_etapa" data-track-params='{"etapa":"03"}'>Ver detalle <span class="flecha" aria-hidden="true">→</span></button>
 </article>
 </div>
+<div class="ss-controles flex flex-wrap items-center justify-between gap-space-2" hidden><button type="button" class="bit-btn bit-btn-primario bit-btn-md" data-siguiente>Arrancar hoja y ver la siguiente</button><p class="text-small text-texto-suave" aria-live="polite">Hoja <span data-numero>1</span> de 3</p></div>
+</div>
+</div>
 </section>
 <!-- Detalle de cada etapa (modales) -->
 <dialog id="modal-etapa-01" closedby="any" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg" aria-labelledby="modal-etapa-01-titulo">
 <div class="relative grid gap-space-3 p-space-3 md:p-space-4">
+<svg class="ss-broche ss-broche-modal md:hidden" data-anim="gancho" viewBox="0 0 56 44" aria-hidden="true"><path class="ss-asa" d="M20 24C10 4 22 2 28 2s18 2 8 22" fill="none" stroke="#9BA39E" stroke-width="2.5"></path><path d="M12 22h32l6 20H6z" fill="#367E6D" stroke="#0F3627" stroke-width="2"></path></svg>
 <button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" command="close" commandfor="modal-etapa-01"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 <header class="grid gap-space-1 pr-12">
 <div class="flex flex-wrap items-center gap-space-1"><p class="bit-eyebrow"><span class="bit-num">01</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">72 hs hábiles</span></div>
@@ -220,11 +228,12 @@
 </div>
 </div>
 <div class="sticky bottom-0 grid bg-fondo-elevado border-t border-borde px-space-3 md:px-space-4 py-space-2">
-<a class="bit-btn bit-btn-cta bit-btn-lg px-space-2 sm:px-space-4 justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_01"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
+<a class="bit-btn bit-btn-cta bit-btn-lg px-space-2 sm:px-space-4 justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_01"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar 30 min sin costo<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </dialog>
 <dialog id="modal-etapa-02" closedby="any" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg" aria-labelledby="modal-etapa-02-titulo">
 <div class="relative grid gap-space-3 p-space-3 md:p-space-4">
+<svg class="ss-broche ss-broche-modal md:hidden" data-anim="gancho" viewBox="0 0 56 44" aria-hidden="true"><path class="ss-asa" d="M20 24C10 4 22 2 28 2s18 2 8 22" fill="none" stroke="#9BA39E" stroke-width="2.5"></path><path d="M12 22h32l6 20H6z" fill="#367E6D" stroke="#0F3627" stroke-width="2"></path></svg>
 <button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" command="close" commandfor="modal-etapa-02"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 <header class="grid gap-space-1 pr-12">
 <div class="flex flex-wrap items-center gap-space-1"><p class="bit-eyebrow"><span class="bit-num">02</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">2 semanas</span></div>
@@ -255,11 +264,12 @@
 </div>
 </div>
 <div class="sticky bottom-0 grid bg-fondo-elevado border-t border-borde px-space-3 md:px-space-4 py-space-2">
-<a class="bit-btn bit-btn-cta bit-btn-lg px-space-2 sm:px-space-4 justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_02"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
+<a class="bit-btn bit-btn-cta bit-btn-lg px-space-2 sm:px-space-4 justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_02"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar 30 min sin costo<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </dialog>
 <dialog id="modal-etapa-03" closedby="any" class="m-auto w-[calc(100%-32px)] max-w-[640px] max-h-[85vh] p-0 bg-fondo-elevado text-texto border border-borde rounded-lg" aria-labelledby="modal-etapa-03-titulo">
 <div class="relative grid gap-space-3 p-space-3 md:p-space-4">
+<svg class="ss-broche ss-broche-modal md:hidden" data-anim="gancho" viewBox="0 0 56 44" aria-hidden="true"><path class="ss-asa" d="M20 24C10 4 22 2 28 2s18 2 8 22" fill="none" stroke="#9BA39E" stroke-width="2.5"></path><path d="M12 22h32l6 20H6z" fill="#367E6D" stroke="#0F3627" stroke-width="2"></path></svg>
 <button type="button" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 text-titulo border border-borde rounded-md hover:bg-fondo transition-colors" aria-label="Cerrar detalle" command="close" commandfor="modal-etapa-03"><span class="material-symbols-outlined" aria-hidden="true">close</span></button>
 <header class="grid gap-space-1 pr-12">
 <div class="flex flex-wrap items-center gap-space-1"><p class="bit-eyebrow"><span class="bit-num">03</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>etapa</p><span class="bit-tag">4 semanas</span></div>
@@ -289,7 +299,7 @@
 </div>
 </div>
 <div class="sticky bottom-0 grid bg-fondo-elevado border-t border-borde px-space-3 md:px-space-4 py-space-2">
-<a class="bit-btn bit-btn-cta bit-btn-lg px-space-2 sm:px-space-4 justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_03"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
+<a class="bit-btn bit-btn-cta bit-btn-lg px-space-2 sm:px-space-4 justify-self-stretch sm:justify-self-start" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"modal_etapa_03"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar 30 min sin costo<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </dialog>
 <!-- 02 Un caso real -->
@@ -297,15 +307,10 @@
 <div class="max-w-max-width mx-auto grid md:grid-cols-12 gap-space-4">
 <header class="md:col-span-4 grid gap-space-2 content-start" data-anim-grupo>
 <p class="bit-eyebrow"><span class="bit-num">02</span><span class="bit-eyebrow-rule" aria-hidden="true"></span>un caso real</p>
-<h2 class="font-fraunces text-h2 text-titulo">Un caso real: mi propio asistente</h2>
+<h2 class="font-fraunces text-h2 text-titulo">Un caso real: mi propio panel de tareas</h2>
 <p class="text-body text-texto-suave">Armé un panel que mide cuántas tareas completo por día. Al documentarlo encontré que dos partes del sistema no contaban igual.</p>
 </header>
-<div class="md:col-span-8 grid sm:grid-cols-2 gap-space-3" data-anim-grupo>
-<div class="bit-card"><h3 class="bit-check-title">Regla</h3><p class="text-body text-texto">Una tarea "No necesaria" cuenta como completada.</p></div>
-<div class="bit-card"><h3 class="bit-check-title">En la práctica</h3><p class="text-body text-texto">La fórmula de Notion la cuenta, pero el panel no.</p></div>
-<div class="bit-card"><h3 class="bit-check-title">Impacto</h3><p class="text-body text-texto">El panel puede mostrar un porcentaje más bajo que el real.</p></div>
-<div class="bit-card"><h3 class="bit-check-title">Estado</h3><p class="text-body text-texto">Detectada y registrada.</p></div>
-</div>
+<div class="md:col-span-8 ss-uml" data-anim="subir"><div class="bit-card ss-clase"><h3 class="ss-cab bit-check-title"><span class="ss-estereo">«regla»</span>Tarea "No necesaria"</h3><p class="text-body text-texto">Cuenta como completada.</p></div><span class="ss-hereda" aria-hidden="true"></span><span class="ss-union" aria-hidden="true"></span><div class="ss-hijas"><div class="ss-hija"><div class="bit-card ss-clase"><h3 class="ss-cab bit-check-title">Fórmula de Notion</h3><p class="text-body text-texto">✓ La cuenta.</p></div></div><div class="ss-hija"><div class="bit-card ss-clase border-acento"><h3 class="ss-cab bit-check-title">Panel</h3><p class="text-body text-texto">✗ No la cuenta.</p></div></div></div><span class="ss-asocia" aria-hidden="true"></span><div class="bit-card ss-nota ss-g3 w-full"><p class="text-body"><strong>Impacto:</strong> el panel puede mostrar un porcentaje más bajo que el real.</p><p class="text-body"><strong>Estado:</strong> detectada y registrada.</p></div></div>
 </div>
 </section>
 <!-- CTA -->
@@ -313,29 +318,42 @@
 <div class="max-w-max-width mx-auto">
 <div class="bit-cta md:grid-cols-[1fr_auto] md:items-center md:gap-space-4" data-anim="aparecer">
 <div class="grid gap-space-2">
-<h2 class="font-fraunces text-h2 text-gris-arena">¿Tu equipo necesita esto? Charlemos.</h2>
-<p class="text-body text-gris-arena max-w-[560px]">Agendá una reunión de 30 minutos, sin costo, y vemos juntos por dónde empezar.</p>
+<h2 class="font-fraunces text-h2 text-gris-arena">¿Tu equipo depende de quien "se acuerda"?</h2>
+<p class="text-body text-gris-arena max-w-[560px]">Vemos juntos por dónde empezar.</p>
 </div>
-<a class="bit-btn bit-btn-claro bit-btn-lg justify-self-stretch md:justify-self-end" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"cta_agenda_button"}'><span class="material-symbols-outlined text-base!" aria-hidden="true">calendar_month</span>Agendar reunión<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
+<a class="bit-btn bit-btn-claro bit-btn-lg max-sm:px-space-2 justify-self-stretch md:justify-self-end" href="https://calendar.notion.so/meet/sabrysanscaadas/bitacorait" rel="noopener noreferrer" target="_blank" data-track="clic_agendar_reunion" data-track-params='{"location":"cta_agenda_button"}'><span class="material-symbols-outlined text-base! max-sm:hidden!" aria-hidden="true">calendar_month</span>Agendar 30 min sin costo<span class="sr-only"> (se abre en una nueva pestaña)</span></a>
 </div>
 </div>
 </section>
 </main>
 <!-- Footer -->
 <footer class="bg-fondo-elevado border-t border-borde">
-<div class="max-w-max-width mx-auto px-space-3 md:px-space-4 py-space-4 flex flex-col md:flex-row justify-between items-center gap-space-3">
-<div class="text-center md:text-left">
+<div class="max-w-max-width mx-auto px-space-3 md:px-space-4 py-space-4 grid gap-space-3">
+<div class="ss-pie">
+<div class="ss-pie-marca">
 <p class="text-xl font-bold text-titulo">Sabrina Sanso</p>
-<p class="text-small text-texto-suave mt-1">© 2026 Sabrina Sanso. Todos los derechos reservados</p>
+<p class="text-small text-texto-suave">Analista Funcional Técnica</p>
+<p class="text-small text-texto-suave flex items-center gap-2"><span class="material-symbols-outlined text-sm! text-acento" aria-hidden="true">location_on</span> De San Juan, Argentina, al mundo</p>
 </div>
-<div class="flex flex-wrap justify-center gap-x-6 items-center">
-<a class="py-space-1 text-ui text-texto-suave hover:text-titulo transition-colors" href="https://www.linkedin.com/in/sabrinasanso/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Sabrina Sanso (se abre en una nueva pestaña)">LinkedIn</a>
-<a class="py-space-1 text-ui text-texto-suave hover:text-titulo transition-colors" href="https://www.instagram.com/bitacorait/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bitácora IT (se abre en una nueva pestaña)">Instagram</a>
-<a class="py-space-1 text-ui text-texto-suave hover:text-titulo transition-colors" href="https://github.com/sabrinas01" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Sabrina Sanso (se abre en una nueva pestaña)">GitHub</a>
-<a class="py-space-1 text-ui text-texto-suave hover:text-titulo transition-colors" href="mailto:sanso.s@outlook.com" aria-label="Email: enviar correo electrónico a Sabrina Sanso">Email</a>
-<a class="py-space-1 text-ui text-texto-suave hover:text-titulo transition-colors" href="politica-de-privacidad.html">Privacidad</a>
+<nav aria-label="Sitio"><p class="ss-pie-titulo text-small">Sitio</p>
+<ul>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="index.html">Inicio</a></li>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="servicios.html">Servicios</a></li>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="sobre-mi.html">Sobre Mí</a></li>
+</ul></nav>
+<nav aria-label="Contacto"><p class="ss-pie-titulo text-small">Contacto</p>
+<ul>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="https://www.linkedin.com/in/sabrinasanso/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Sabrina Sanso (se abre en una nueva pestaña)">LinkedIn</a></li>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="https://www.instagram.com/bitacorait/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Bitácora IT (se abre en una nueva pestaña)">Instagram</a></li>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="https://github.com/sabrinas01" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Sabrina Sanso (se abre en una nueva pestaña)">GitHub</a></li>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="mailto:sanso.s@outlook.com" aria-label="Email: enviar correo electrónico a Sabrina Sanso">Email</a></li>
+</ul></nav>
+<nav aria-label="Legal"><p class="ss-pie-titulo text-small">Legal</p>
+<ul>
+<li><a class="text-ui text-texto-suave hover:text-titulo transition-colors" href="politica-de-privacidad.html">Política de privacidad</a></li>
+</ul></nav>
 </div>
-<p class="text-small text-texto-suave flex items-center gap-2"><span class="material-symbols-outlined text-sm! text-acento" aria-hidden="true">location_on</span> San Juan, Argentina</p>
+<p class="text-small text-texto-suave border-t border-borde pt-space-2">© 2026 Sabrina Sanso. Todos los derechos reservados</p>
 </div>
 </footer>
 </body>
