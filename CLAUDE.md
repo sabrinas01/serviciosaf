@@ -8,6 +8,8 @@ El alcance y las decisiones de producto están en [Documentacion/LeanPRD.md](Doc
 - **Los precios de los servicios no se muestran en la landing.**
 - El público se describe siempre como startups de software de **1 a 3 años**.
 
+Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas del proyecto.md](<reglas del proyecto.md>).
+
 ## Stack
 
 - HTML estático, sin framework y sin tests. El único paso de build es compilar el CSS de Tailwind.
@@ -32,7 +34,7 @@ El alcance y las decisiones de producto están en [Documentacion/LeanPRD.md](Doc
 | `politica-de-privacidad.html` | Política de privacidad (qué recolectan GA4 y Clarity, cookies, terceros, derechos según la Ley 25.326). Se enlaza desde el footer de todas las páginas. Sin JSON-LD ni CTA |
 | `sobre-mi.html` | Bio en `#sobre-mi` con `assets/perfil-sabrina.png`, línea de tiempo profesional en `#timeline-section` (2021–2025, más una card destacada "Hoy"). Sin CTA |
 
-Las páginas se enlazan entre sí con rutas relativas a los `.html`. Inicio y Servicios tienen su propia sección CTA `#contacto`, y el botón "Charlemos" del header apunta ahí.
+Las páginas se enlazan entre sí con rutas relativas a los `.html`. Inicio y Servicios tienen su propia sección CTA `#contacto`. Todos los botones "Charlemos" abren la agenda de Notion Calendar directo, en otra pestaña (no bajan a `#contacto`).
 
 ## El código compartido está duplicado, no hay plantillas
 
@@ -49,11 +51,11 @@ No hay includes ni parciales. Cada página tiene su propia copia completa de:
 - La navegación: el link de la página actual lleva `class="text-secondary ..."` y `aria-current="page"`, y los demás llevan las clases `text-on-surface-variant hover:text-secondary`.
 - `sobre-mi.html` agrega CSS propio (`.timeline-line-anim`, `.timeline-item*`) y una animación escalonada de la línea de tiempo dentro de su IntersectionObserver.
 - Inicio, Servicios y Sobre Mí repiten el mismo bloque JSON-LD; la política de privacidad no lo tiene.
-- La política de privacidad no marca ningún link del nav como activo, y su botón "Charlemos" apunta a `index.html#contacto`. En el footer, su link "Privacidad" lleva `aria-current="page"`.
+- La política de privacidad no marca ningún link del nav como activo. En el footer, su link "Privacidad" lleva `aria-current="page"`.
 
 **Si agregás o cambiás qué datos se recolectan** (una herramienta de medición nueva, un formulario, cookies nuevas), actualizá `politica-de-privacidad.html` y su fecha de "Última actualización".
 
-La navegación de escritorio es `hidden md:flex`. En mobile hay un botón hamburguesa (`[data-menu-toggle]`) que abre `#menu-mobile`, un nav con los mismos links y el botón "Charlemos", más un script inline al final del `<header>` (abre y cierra con el botón, al tocar un link y con Escape, que devuelve el foco al botón). Si cambiás un link del nav, cambialo también en `#menu-mobile`.
+La navegación de escritorio es `hidden md:flex`. En mobile hay un botón hamburguesa (`[data-menu-toggle]`) que abre `#menu-mobile`, un nav con los mismos links (el botón "Charlemos" del header se ve también en mobile, así que no se repite adentro), más un script inline al final del `<header>` (abre y cierra con el botón, al tocar un link y con Escape, que devuelve el foco al botón). Si cambiás un link del nav, cambialo también en `#menu-mobile`.
 
 ## Design system
 
@@ -144,14 +146,14 @@ El PRD exige WCAG 2.1 AA. Las 4 páginas pasan axe-core sin violaciones, en los 
 - GA4 (`G-LJFKG629HC`) y Microsoft Clarity (`ytqqzs6u98`) están en el `<head>` de cada página. Si cambia un ID, reemplazalo en las 4 páginas (el de GA4 aparece 2 veces por página).
 - El tracking de clics es declarativo. Agregá `data-track="nombre_evento"` a un elemento (o una lista separada por comas para varios eventos), y opcionalmente `data-track-params='{"clave":"valor"}'` (JSON entre comillas simples). Un script inline llama a `gtag("event", …)` al hacer clic.
 - Eventos actuales:
-  - `clic_nav_seccion` y `clic_header_charlemos` (en el menú mobile llevan además `"location":"menu_mobile"`)
+  - `clic_nav_seccion` (en el menú mobile lleva además `"location":"menu_mobile"`) y `clic_header_charlemos`
   - `clic_timeline_charlemos` (solo en sobre-mi, card "Hoy")
   - `clic_rrss` con `{ red: linkedin|instagram|github|email, location: sobre_mi_bio }`: botones de redes debajo de la bio de sobre-mi. Las URLs son las mismas del footer; si cambia una, cambiala en los dos lugares.
   - `clic_hero_charlemos` y `clic_hero_servicios` (solo en index)
-  - `clic_agendar_reunion`: botón "AGENDAR REUNIÓN" del CTA, que abre `https://calendar.notion.so/meet/sabrysanscaadas/bitacorait` en otra pestaña. Es la métrica de conversión del PRD. Los modales de servicios usan el mismo evento con `location: modal_etapa_01|02|03`.
+  - `clic_agendar_reunion`: botón "AGENDAR REUNIÓN" del CTA, que abre `https://calendar.notion.so/meet/sabrysanscaadas/bitacorait` en otra pestaña. Es la métrica de conversión del PRD. Todos los botones "Charlemos" también lo envían, además de su propio evento. Los modales de servicios usan el mismo evento con `location: modal_etapa_01|02|03`.
   - `clic_ver_detalle_etapa` con `{ etapa: 01|02|03 }`: botón "Ver detalle" de cada card de servicios.
 - Los modales de servicios son `<dialog>` abiertos con `showModal()`: el navegador ya maneja el foco y el cierre con Escape. Si cambiás el plazo, el entregable o lo que incluye una etapa, cambialo en la card y en su modal.
-- El CTA `#contacto` solo está en `index.html` y `servicios.html`. `sobre-mi.html` no tiene, así que su botón "Charlemos" del header y el link de la card "Hoy" apuntan a `index.html#contacto`.
+- El CTA `#contacto` solo está en `index.html` y `servicios.html`. `sobre-mi.html` no tiene; sus botones "Charlemos" van directo a la agenda, como en el resto del sitio.
 
 ## SEO
 
