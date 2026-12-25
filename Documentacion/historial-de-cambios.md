@@ -6,6 +6,21 @@ Las versiones son 0.x porque el sitio todavía no está publicado. La 1.0.0 qued
 
 ---
 
+## Versión 0.18.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **El botón del hero dice "Agendar 30 min sin costo"**. El del header sigue diciendo "Charlemos".
+  - **Por qué:** anticipa que se abre un calendario, cuánto dura la reunión y cuánto cuesta.
+- **El título de la sección 01 de Inicio** pasa a "¿Tu startup de 1 a 3 años ya tiene producto? Seguro algo de esto te suena".
+  - **Por qué:** es más corto y habla de la situación del lector.
+- **Las 6 tarjetas de Inicio ya no tienen número.**
+  - **Por qué:** competían con la numeración de las secciones.
+- **La biografía de Sobre Mí ya no tiene puntos de fondo.**
+  - **Por qué:** pasaban por detrás del texto y ensuciaban la lectura.
+- **Los links del footer son más altos.**
+  - **Por qué:** son más fáciles de tocar en celular.
+
 ## Versión 0.17.0
 
 **Fecha de actualización:** 24 de diciembre de 2026

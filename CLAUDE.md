@@ -18,7 +18,7 @@ Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas
 - HTML estático, sin framework y sin tests. El único paso de build es compilar el CSS de Tailwind.
 - **Tailwind 4.3.0 compilado** con `@tailwindcss/cli` (no el CDN). No hay `tailwind.config.js`: la configuración está en `src/tailwind.css` (única fuente), con los tokens en el bloque `@theme`. La salida es `assets/css/tailwind.css`, que cada página enlaza con un `<link>`. El único plugin es `@tailwindcss/forms`; las container queries ya vienen incluidas en v4.
   - Las versiones están fijadas en 4.3.0 a propósito: desde la 4.3.1, `@tailwindcss/cli` depende de una versión de `@parcel/watcher` que arrastra una vulnerabilidad de `braces`. Antes de subir de versión, corré `npm audit`.
-  - En v4 las utilidades van dentro de `@layer utilities`, y cualquier CSS sin capa les gana. Por eso los íconos de Material Symbols (cuyo CSS de Google Fonts fija `font-size: 24px` sin capa) llevan los tamaños con `!`: `text-base!`, `text-sm!`. Lo mismo pasa con las reglas del `<style>` de cada página.
+  - En v4 las utilidades van dentro de `@layer utilities`, y cualquier CSS sin capa les gana. Por eso los íconos de Material Symbols (cuyo CSS de Google Fonts fija `font-size: 24px` sin capa) llevan los tamaños con `!`: `text-base!`, `text-sm!`.
   - `src/tailwind.css` tiene reglas de compatibilidad con v3 (color de borde por defecto y `cursor: pointer` en botones).
   - **Después de agregar o cambiar clases en un HTML, corré `npm run build:css`** (o `npm run watch:css` mientras editás). Si no, la clase nueva no tiene estilo en local. El workflow vuelve a compilar antes de publicar, así que lo publicado nunca queda desactualizado.
   - Commiteá también `assets/css/tailwind.css`, para que el sitio se pueda ver en local sin instalar nada.
@@ -32,7 +32,7 @@ Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas
 
 | Archivo | Contenido |
 | --- | --- |
-| `index.html` | Inicio: hero con foto, problemas frecuentes "lo que suele pasar" (01–06), "el puente técnico" antes/después, CTA |
+| `index.html` | Inicio: hero con foto, problemas frecuentes "lo que suele pasar" (6 tarjetas), "el puente técnico" antes/después, CTA |
 | `servicios.html` | Sección `#servicios`: 3 etapas contratables por separado (Diagnóstico funcional, Documentación básica, Documentación complementaria), cada una con su plazo (72 hs hábiles, 2 y 4 semanas), su entregable y un botón "Ver detalle" que abre un modal (`<dialog>` nativo) con descripción, qué incluye, ejemplo y CTA a la agenda. Sección "Un caso real" (proyecto propio, con 4 cards: regla, práctica, impacto y estado). CTA |
 | `politica-de-privacidad.html` | Política de privacidad (qué recolectan GA4 y Clarity, cookies, terceros, derechos según la Ley 25.326). Se enlaza desde el footer de todas las páginas. Sin JSON-LD ni CTA |
 | `sobre-mi.html` | Bio en `#sobre-mi` con `assets/perfil-sabrina.png`, línea de tiempo profesional en `#timeline-section` (2021–2025, más una card destacada "Hoy"). Sin CTA |
@@ -43,7 +43,7 @@ Las páginas se enlazan entre sí con rutas relativas a los `.html`. Inicio y Se
 
 No hay includes ni parciales. Cada página tiene su propia copia completa de:
 
-- el `<head>` (GA4, Microsoft Clarity, meta SEO, JSON-LD, fuentes, el `<link>` al CSS de Tailwind, `<style>` propio y los scripts de animación al scroll y de tracking)
+- el `<head>` (GA4, Microsoft Clarity, meta SEO, JSON-LD, fuentes, el `<link>` al CSS de Tailwind, `animaciones.js` y `sitio.js`)
 - el header con la navegación
 - el bloque CTA `#contacto` (solo en index y servicios)
 - el footer
@@ -52,13 +52,13 @@ No hay includes ni parciales. Cada página tiene su propia copia completa de:
 
 - `<title>`, description, keywords, `og:*`, `twitter:*` y `canonical`.
 - La navegación: el link de la página actual lleva `class="text-secondary ..."` y `aria-current="page"`, y los demás llevan las clases `text-on-surface-variant hover:text-secondary`.
-- `sobre-mi.html` agrega CSS propio (`.timeline-line-anim`, `.timeline-item*`) y una animación escalonada de la línea de tiempo dentro de su IntersectionObserver.
+- `sobre-mi.html` tiene la línea de tiempo (`#timeline-section`), que `sitio.js` anima de forma escalonada.
 - Inicio, Servicios y Sobre Mí repiten el mismo bloque JSON-LD; la política de privacidad no lo tiene.
 - La política de privacidad no marca ningún link del nav como activo. En el footer, su link "Privacidad" lleva `aria-current="page"`.
 
 **Si agregás o cambiás qué datos se recolectan** (una herramienta de medición nueva, un formulario, cookies nuevas), actualizá `politica-de-privacidad.html` y su fecha de "Última actualización".
 
-La navegación de escritorio es `hidden md:flex`. En mobile hay un botón hamburguesa (`[data-menu-toggle]`) que abre `#menu-mobile`, un nav con los mismos links (el botón "Charlemos" del header se ve también en mobile, así que no se repite adentro), más un script inline al final del `<header>` (abre y cierra con el botón, al tocar un link y con Escape, que devuelve el foco al botón). Si cambiás un link del nav, cambialo también en `#menu-mobile`.
+La navegación de escritorio es `hidden md:flex`. En mobile hay un botón hamburguesa (`[data-menu-toggle]`) que abre `#menu-mobile`, un nav con los mismos links (el botón "Charlemos" del header se ve también en mobile, así que no se repite adentro), que maneja `assets/js/sitio.js` (abre y cierra con el botón, al tocar un link y con Escape, que devuelve el foco al botón). Si cambiás un link del nav, cambialo también en `#menu-mobile`.
 
 ## Design system
 
@@ -94,6 +94,10 @@ Los componentes del design system son de React. Acá se escriben en HTML con las
 | Checklist | `bit-check-title`, `bit-check-list`, `bit-check-item is-done`, `bit-check-box` |
 | Terminal | `bit-term`, `bit-term-bar`, `bit-term-dots`, `bit-term-body`, `bit-term-line` + `bit-term-mark` (`$`, `→`, `✓`) |
 
+## JavaScript compartido
+
+`assets/js/sitio.js` se carga con `defer` en las 4 páginas y maneja el menú de celular, el tracking, la aparición de `.reveal` y de la línea de tiempo, y un reemplazo para los modales en navegadores que no tienen `command` ni `closedby`.
+
 ## Animaciones
 
 `assets/js/animaciones.js` se carga en el `<head>` de las 4 páginas. Le agrega la clase `.en-vista` a cada elemento con `data-anim` cuando entra en pantalla. El CSS de las animaciones está al final de `src/tailwind.css`.
@@ -114,9 +118,9 @@ Reglas que hay que mantener:
 - Ninguna animación dura más de 5 segundos ni se repite sin fin (criterio 2.2.2).
 - Si agregás una sección, marcá sus bloques con `data-anim` o `data-anim-grupo` en lugar de escribir otra animación.
 
-Clases CSS propias del `<style>` de cada página:
+Clases propias definidas en `src/tailwind.css`:
 
-- `.reveal`: aparece con un fade y desplazamiento, y recibe `.active` desde un IntersectionObserver. La mayoría de las secciones ya vienen con `reveal active`.
+- `.reveal`: aparece con un fade y desplazamiento, y recibe `.active` desde `assets/js/sitio.js`. La mayoría de las secciones ya vienen con `reveal active`.
 - `.hover-lift`: sube la card 4px al pasar el mouse.
 
 ## Accesibilidad
@@ -136,7 +140,7 @@ El PRD exige WCAG 2.1 AA. Las 4 páginas pasan axe-core sin violaciones, en los 
 
 - Cada página tiene una **Content-Security-Policy** en un `<meta http-equiv>` al principio del `<head>` (GitHub Pages no permite configurar cabeceras HTTP). Solo permite cargar scripts, estilos, fuentes, imágenes y conexiones del propio sitio y de Google Fonts, GA4 y Clarity.
   - **Si agregás un script, una fuente, un embed o un servicio externo nuevo, sumá su dominio a la CSP de las 4 páginas.** Si no, el navegador lo bloquea en silencio. Para verificarlo, abrí la consola del navegador: cada bloqueo aparece como error "Refused to … because it violates the following Content Security Policy directive".
-  - `script-src` y `style-src` permiten `'unsafe-inline'` porque el sitio usa scripts y estilos inline (GA4, Clarity, tracking, menú, animaciones y el `<style>` de cada página). Si se mueven a archivos `.js` y `.css`, se puede quitar y la CSP queda más estricta.
+  - `script-src` permite `'unsafe-inline'` por los scripts inline de GA4 y Clarity. `style-src` no lo permite: los estilos van en `src/tailwind.css`, no en `<style>` ni en atributos `style`.
   - `form-action 'none'` y `frame-src 'none'`: el sitio no tiene formularios ni iframes. Si se agrega alguno, hay que habilitarlo en la CSP.
 - `<meta name="referrer" content="strict-origin-when-cross-origin">`: a los sitios externos solo les llega el dominio, nunca la ruta completa.
 - Todos los links con `target="_blank"` llevan `rel="noopener"`.
@@ -146,7 +150,7 @@ El PRD exige WCAG 2.1 AA. Las 4 páginas pasan axe-core sin violaciones, en los 
 ## Analítica
 
 - GA4 (`G-LJFKG629HC`) y Microsoft Clarity (`ytqqzs6u98`) están en el `<head>` de cada página. Si cambia un ID, reemplazalo en las 4 páginas (el de GA4 aparece 2 veces por página).
-- El tracking de clics es declarativo. Agregá `data-track="nombre_evento"` a un elemento (o una lista separada por comas para varios eventos), y opcionalmente `data-track-params='{"clave":"valor"}'` (JSON entre comillas simples). Un script inline llama a `gtag("event", …)` al hacer clic.
+- El tracking de clics es declarativo. Agregá `data-track="nombre_evento"` a un elemento (o una lista separada por comas para varios eventos), y opcionalmente `data-track-params='{"clave":"valor"}'` (JSON entre comillas simples). `assets/js/sitio.js` llama a `gtag("event", …)` al hacer clic.
 - Eventos actuales:
   - `clic_nav_seccion` (en el menú mobile lleva además `"location":"menu_mobile"`) y `clic_header_charlemos`
   - `clic_timeline_charlemos` (solo en sobre-mi, card "Hoy")

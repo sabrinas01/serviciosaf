@@ -432,9 +432,6 @@
   .gap-x-space-2 {
     column-gap: var(--spacing-space-2);
   }
-  .gap-y-3 {
-    row-gap: calc(var(--spacing) * 3);
-  }
   .self-start {
     align-self: flex-start;
   }
@@ -793,6 +790,11 @@
   .motion-reduce\:animate-none {
     @media (prefers-reduced-motion: reduce) {
       animation: none;
+    }
+  }
+  .max-\[359px\]\:px-space-2 {
+    @media (width < 359px) {
+      padding-inline: var(--spacing-space-2);
     }
   }
   .min-\[360px\]\:text-lg {
