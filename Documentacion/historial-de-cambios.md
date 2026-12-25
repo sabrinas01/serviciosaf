@@ -6,6 +6,46 @@ Las versiones son 0.x porque el sitio todavía no está publicado. La 1.0.0 qued
 
 ---
 
+## Versión 0.17.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **Nueva sección "Un caso real: mi propio asistente" en Servicios**, debajo de las tres etapas. Muestra una regla, qué pasa en la práctica, el impacto y el estado de una inconsistencia encontrada al documentar un proyecto propio.
+  - **Por qué:** la crítica de diseño pidió mostrar más prueba. Los testimonios quedaron para después, así que se muestra un entregable sobre un proyecto propio, presentado como tal y sin datos personales.
+- **El botón de agenda queda fijo al pie de los modales.**
+  - **Por qué:** en celular quedaba fuera de la vista, justo cuando la persona había mostrado interés.
+- **La foto aparece en el hero de Inicio también en celular**, chica y redonda arriba del título.
+  - **Por qué:** la mayoría llega desde redes, probablemente con el celular, y ahí no se veía quién ofrece el servicio.
+- **Textos:**
+  - El titular pasa a "…se va quien lo entiende. ¿Quién sabe qué se rompe?".
+  - Los antetítulos suman "antes y después" y "servicios".
+  - Las etiquetas de contratación pasan a una frase: cada etapa se contrata por separado, de a dos o las tres juntas. Se ajustaron la introducción de Servicios y el texto de la etapa 02, que daban a entender que había un orden obligatorio.
+  - La política de privacidad nombra los botones "Charlemos" y "Agendar reunión".
+- **Trayectoria de Sobre Mí** alineada a la izquierda y con títulos más chicos.
+  - **Por qué:** el design system pide el texto alineado a la izquierda.
+- **Se quitó el tachado de la cita del puente técnico.**
+  - **Por qué:** es la frase en la que un cliente se puede reconocer, y la línea dificultaba leerla.
+- **Regla nueva: los cambios visuales se diseñan primero en un artifact** y se implementan solo con la aprobación de Sabri. Las pantallas se nombran `[pantalla]-[número dentro del flujo]-[mobile|desktop]`.
+
+## Versión 0.16.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **Todos los botones "Charlemos" abren la agenda de Notion Calendar**, en otra pestaña, y registran `clic_agendar_reunion` además de su propio evento. Antes llevaban al bloque de contacto.
+  - **Por qué:** acorta el camino hasta agendar. La métrica de conversión ahora cuenta estos clics, así que no conviene compararla directo con la anterior.
+- **"Charlemos" se ve en el header en celular** y se quitó del menú.
+- **Se recortó la foto de perfil** para sacar una marca visible.
+- **Se agregó `reglas del proyecto.md`** con la identidad, la voz, la identidad visual y las reglas de redes, enlazado desde `CLAUDE.md`.
+
+## Versión 0.15.0
+
+**Fecha de actualización:** 13 de diciembre de 2026
+
+- **El código compartido de las páginas pasa a un solo archivo** (`assets/js/sitio.js`): menú de celular, tracking de clics, aparición de secciones y modales. El CSS que estaba repetido pasó a `src/tailwind.css`.
+  - **Por qué:** estaba copiado en las 4 páginas.
+- **Los modales usan las funciones nativas del navegador** (`command` y `closedby`), con un reemplazo en JavaScript para los navegadores que no las tienen. Se cierran al tocar afuera y tienen una transición de entrada y salida.
+- **Los links que abren otra pestaña lo avisan** a los lectores de pantalla.
+
 ## Versión 0.14.0
 
 **Fecha de actualización:** 7 de octubre de 2026
