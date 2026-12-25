@@ -6,6 +6,117 @@ Las versiones son 0.x porque el sitio todavía no está publicado. La 1.0.0 qued
 
 ---
 
+## Versión 0.19.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **Sobre Mí suma una línea bajo el nombre:** "Comparto mi día a día como analista funcional en Instagram: @bitacorait". El clic envía `clic_rrss` con `location: sobre_mi_nombre`.
+  - **Por qué:** el sitio se presenta como Sabrina Sanso, y así el usuario de Instagram queda asociado a su perfil como analista funcional.
+
+## Versión 0.18.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **El botón del hero dice "Agendar 30 min sin costo"**. El del header sigue diciendo "Charlemos".
+  - **Por qué:** anticipa que se abre un calendario, cuánto dura la reunión y cuánto cuesta.
+- **El título de la sección 01 de Inicio** pasa a "¿Tu startup de 1 a 3 años ya tiene producto? Seguro algo de esto te suena".
+  - **Por qué:** es más corto y habla de la situación del lector.
+- **Las 6 tarjetas de Inicio ya no tienen número.**
+  - **Por qué:** competían con la numeración de las secciones.
+- **La biografía de Sobre Mí ya no tiene puntos de fondo.**
+  - **Por qué:** pasaban por detrás del texto y ensuciaban la lectura.
+- **Los links del footer son más altos.**
+  - **Por qué:** son más fáciles de tocar en celular.
+
+## Versión 0.17.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **Nueva sección "Un caso real: mi propio asistente" en Servicios**, debajo de las tres etapas. Muestra una regla, qué pasa en la práctica, el impacto y el estado de una inconsistencia encontrada al documentar un proyecto propio.
+  - **Por qué:** la crítica de diseño pidió mostrar más prueba. Los testimonios quedaron para después, así que se muestra un entregable sobre un proyecto propio, presentado como tal y sin datos personales.
+- **El botón de agenda queda fijo al pie de los modales.**
+  - **Por qué:** en celular quedaba fuera de la vista, justo cuando la persona había mostrado interés.
+- **La foto aparece en el hero de Inicio también en celular**, chica y redonda arriba del título.
+  - **Por qué:** la mayoría llega desde redes, probablemente con el celular, y ahí no se veía quién ofrece el servicio.
+- **Textos:**
+  - El titular pasa a "…se va quien lo entiende. ¿Quién sabe qué se rompe?".
+  - Los antetítulos suman "antes y después" y "servicios".
+  - Las etiquetas de contratación pasan a una frase: cada etapa se contrata por separado, de a dos o las tres juntas. Se ajustaron la introducción de Servicios y el texto de la etapa 02, que daban a entender que había un orden obligatorio.
+  - La política de privacidad nombra los botones "Charlemos" y "Agendar reunión".
+- **Trayectoria de Sobre Mí** alineada a la izquierda y con títulos más chicos.
+  - **Por qué:** el design system pide el texto alineado a la izquierda.
+- **Se quitó el tachado de la cita del puente técnico.**
+  - **Por qué:** es la frase en la que un cliente se puede reconocer, y la línea dificultaba leerla.
+- **Regla nueva: los cambios visuales se diseñan primero en un artifact** y se implementan solo con la aprobación de Sabri. Las pantallas se nombran `[pantalla]-[número dentro del flujo]-[mobile|desktop]`.
+
+## Versión 0.16.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **Todos los botones "Charlemos" abren la agenda de Notion Calendar**, en otra pestaña, y registran `clic_agendar_reunion` además de su propio evento. Antes llevaban al bloque de contacto.
+  - **Por qué:** acorta el camino hasta agendar. La métrica de conversión ahora cuenta estos clics, así que no conviene compararla directo con la anterior.
+- **"Charlemos" se ve en el header en celular** y se quitó del menú.
+- **Se recortó la foto de perfil** para sacar una marca visible.
+- **Se agregó `reglas del proyecto.md`** con la identidad, la voz, la identidad visual y las reglas de redes, enlazado desde `CLAUDE.md`.
+
+## Versión 0.15.0
+
+**Fecha de actualización:** 13 de diciembre de 2026
+
+- **El código compartido de las páginas pasa a un solo archivo** (`assets/js/sitio.js`): menú de celular, tracking de clics, aparición de secciones y modales. El CSS que estaba repetido pasó a `src/tailwind.css`.
+  - **Por qué:** estaba copiado en las 4 páginas.
+- **Los modales usan las funciones nativas del navegador** (`command` y `closedby`), con un reemplazo en JavaScript para los navegadores que no las tienen. Se cierran al tocar afuera y tienen una transición de entrada y salida.
+- **Los links que abren otra pestaña lo avisan** a los lectores de pantalla.
+
+## Versión 0.14.0
+
+**Fecha de actualización:** 7 de octubre de 2026
+
+- **El sitio pasa al design system bitacorait** (Manual de Marca v4.1), con el estilo "tech girl ordenada". Reemplaza a Technical Artisan.
+  - **Por qué:** decisión de Sabri, para que la landing use la identidad visual de la marca. El primer intento con bitacorait no le gustó; después se actualizó el design system con el estilo "tech girl ordenada" y se volvió a implementar.
+- **Tema claro y oscuro automáticos.** El claro es el del manual: fondo gris arena, títulos en verde oscuro y texto gris carbón. El oscuro (PROPUESTA) se aplica si el sistema del visitante está en modo oscuro.
+  - **Por qué:** decisión de Sabri. El design system ya trae los dos temas con tokens semánticos que llegan a 4,5:1.
+- **Tipografía:** Rubik para todo y Fraunces 500 para los títulos de sección (`h2`), en lugar de Bogart, que no se puede distribuir. Se quitó JetBrains Mono y no se usa tipografía monoespaciada.
+  - Fraunces se sirve desde el propio sitio (`assets/fonts/`), con su licencia OFL. Por eso la CSP ahora permite fuentes de `'self'`.
+- **Componentes del design system escritos en HTML:**
+  - Botones (`bit-btn`), etiquetas, encabezados de sección numerados (01, 02) y tarjetas.
+  - El bloque CTA en verde oscuro.
+  - Fondo de puntos en secciones alternadas.
+  - Checklist para lo que incluye cada etapa.
+  - Terminal para el "después" del puente técnico.
+  - Se quitaron los corchetes en las esquinas (`tech-border`).
+  - **Por qué:** seguir el design system al pie, como pidió Sabri.
+- **Cambios de texto menores:**
+  - Los botones pasan de mayúsculas a oración: "Charlemos" y "Agendar reunión".
+  - El puente técnico tiene título ("El puente técnico") y la Terminal se llama `validar-email.md`.
+  - "Trayectoria profesional" pasa a ser un título visible en Fraunces.
+- **Animaciones al hacer scroll y al pasar el mouse** (`assets/js/animaciones.js`):
+  - Los bloques suben y aparecen en cascada.
+  - La raya de los antetítulos numerados crece.
+  - Se dibujan el subrayado del "¿Quién sabe qué se rompe?" y el tachado de la frase del "Hoy".
+  - La Terminal se tipea línea por línea, con un cursor que parpadea.
+  - Los tildes de la checklist se marcan en orden y la flecha del puente fluye.
+  - Al pasar el mouse, los botones se levantan, la flecha → avanza y las tarjetas cambian el borde a acento.
+  - **Por qué:** pedido de Sabri, para que el sitio sea más atractivo visualmente. Las animaciones refuerzan el estilo "tech girl ordenada": muestran el orden y el "antes y después" en lugar de decorar.
+  - Con "reducir movimiento" activado, o sin JavaScript, todo se ve quieto y completo. Ninguna animación dura más de 5 segundos (WCAG 2.2.2).
+- **Trayectoria de Sobre Mí:** cada ítem es una grilla de tres columnas (año, punto y tarjeta), con el punto centrado sobre la línea. Antes, en los ítems de la izquierda el año quedaba pegado al punto.
+- **Se verificó** con Chrome headless (por el protocolo de depuración) en las 4 páginas, a 1280px y a 390px, en los dos temas: axe-core da 0 violaciones, también con el modal abierto, y no hay scroll horizontal.
+
+## Versión 0.13.0
+
+**Fecha de actualización:** 7 de octubre de 2026
+
+- **El sitio sigue al pie el design system "Technical Artisan"**, del proyecto "Landing page servicios af" en Google Stitch. Los colores, las tipografías y los espaciados ya eran los de ese sistema. Se ajustaron los detalles en los que el sitio se apartaba:
+  - **Radio de 4px** en botones, inputs y cards (antes 2px). Los puntos de la trayectoria ahora son círculos.
+  - **Sin sombras:** se quitaron los brillos verdes y la sombra de las cards al pasar el mouse. La profundidad se marca solo con capas de color y bordes.
+  - **Margen lateral de 20px en celular** (antes 28px en todas las pantallas).
+  - **Padding de 28px en las cards.**
+  - **"Technical Strike":** la etapa 02 de Servicios y la card "Hoy" de la trayectoria se destacan con un borde superior de 2px en acento, en lugar de un fondo verde.
+  - **Listas** con 14px entre ítems.
+  - **Chips** de "Solo la etapa 01 · 01 + 02 · Las tres etapas" en mono y mayúscula, con fondo tenue.
+  - **Por qué:** que el sitio respete el design system de la marca de punta a punta. Antes se probó implementar el design system "bitacorait" (fondo claro gris arena, Fraunces en los títulos), pero se descartó porque a Sabri no le gustó cómo se veía.
+- **Se verificó:** axe-core da 0 violaciones en las 4 páginas, a 1280px y a 390px, sin scroll horizontal.
+
 ## Versión 0.12.0
 
 **Fecha de actualización:** 7 de octubre de 2026
