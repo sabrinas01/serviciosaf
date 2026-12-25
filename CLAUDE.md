@@ -6,6 +6,9 @@ El alcance y las decisiones de producto están en [Documentacion/LeanPRD.md](Doc
 
 - **El único canal de contacto es el botón de agenda de Notion Calendar.** No hay formulario de contacto ni quiz o diagnóstico previo.
 - **Los precios de los servicios no se muestran en la landing.**
+- **Ante un cambio visual, primero se diseña en el [artifact de diseño](https://claude.ai/artifact/Te9koQtk3xDxA9BZa3fi7b) y se implementa solo con la aprobación de Sabri.** Después de implementarlo, el artifact tiene que quedar igual al repo.
+  - Nombre de cada pantalla en el artifact: `[pantalla]-[número dentro del flujo]-[mobile|desktop]`, por ejemplo `Servicios-2-mobile`. Hay un flujo para mobile y otro para desktop.
+  - Los cambios se hacen sobre la pantalla existente, salvo que Sabri indique que es una pantalla nueva.
 - El público se describe siempre como startups de software de **1 a 3 años**.
 
 Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas del proyecto.md](<reglas del proyecto.md>).
@@ -30,7 +33,7 @@ Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas
 | Archivo | Contenido |
 | --- | --- |
 | `index.html` | Inicio: hero con foto, problemas frecuentes "lo que suele pasar" (01–06), "el puente técnico" antes/después, CTA |
-| `servicios.html` | Sección `#servicios`: 3 etapas contratables por separado (Diagnóstico funcional, Documentación básica, Documentación complementaria), cada una con su plazo (72 hs hábiles, 2 y 4 semanas), su entregable y un botón "Ver detalle" que abre un modal (`<dialog>` nativo) con descripción, qué incluye, ejemplo y CTA a la agenda. CTA |
+| `servicios.html` | Sección `#servicios`: 3 etapas contratables por separado (Diagnóstico funcional, Documentación básica, Documentación complementaria), cada una con su plazo (72 hs hábiles, 2 y 4 semanas), su entregable y un botón "Ver detalle" que abre un modal (`<dialog>` nativo) con descripción, qué incluye, ejemplo y CTA a la agenda. Sección "Un caso real" (proyecto propio, con 4 cards: regla, práctica, impacto y estado). CTA |
 | `politica-de-privacidad.html` | Política de privacidad (qué recolectan GA4 y Clarity, cookies, terceros, derechos según la Ley 25.326). Se enlaza desde el footer de todas las páginas. Sin JSON-LD ni CTA |
 | `sobre-mi.html` | Bio en `#sobre-mi` con `assets/perfil-sabrina.png`, línea de tiempo profesional en `#timeline-section` (2021–2025, más una card destacada "Hoy"). Sin CTA |
 
@@ -99,8 +102,7 @@ Los componentes del design system son de React. Acá se escriben en HTML con las
 - **Raya del antetítulo:** la raya de `bit-eyebrow` crece cuando el antetítulo o su contenedor tiene `data-anim`.
 - **Dibujos:**
   - `.subrayar` subraya en acento (el "¿Quién sabe qué se rompe?" del hero).
-  - `.tachar` tacha el texto (la frase del "Hoy" del puente técnico).
-  - Los dos se dibujan de izquierda a derecha.
+  - Se dibuja de izquierda a derecha.
 - **Terminal:** con `data-anim="terminal"`, las líneas se "tipean" una por una. El cursor (`bit-term-cursor`) parpadea 4 veces al final.
 - **Checklist:** con `data-anim="check"` (lo pone `checklist()` en las cards y en los modales), las casillas aparecen y se dibuja el tilde, en orden.
 - **Flecha del puente:** `.flecha-puente` hace fluir su línea punteada 4 veces.

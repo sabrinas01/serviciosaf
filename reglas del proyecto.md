@@ -52,6 +52,9 @@ El detalle técnico del sitio está en [CLAUDE.md](CLAUDE.md) y el alcance del p
 - Accesibilidad WCAG 2.1 AA.
 - Rendimiento: LCP de 2,5 s o menos, INP de 200 ms o menos y CLS de 0,1 o menos.
 - Si cambian los datos que se recolectan, se actualiza la política de privacidad.
+- Ante un cambio visual, primero se diseña en el [artifact de diseño](https://claude.ai/artifact/Te9koQtk3xDxA9BZa3fi7b) y se implementa solo con la aprobación de Sabri. Después, el artifact queda igual al repo.
+- Nombre de cada pantalla en el artifact: `[pantalla]-[número dentro del flujo]-[mobile|desktop]`, por ejemplo `Servicios-2-mobile`. Hay un flujo para mobile y otro para desktop.
+- En el artifact, los cambios se hacen sobre la pantalla existente, salvo que se indique que es una pantalla nueva.
 
 ## 6. Reglas para redes
 
@@ -65,3 +68,9 @@ El detalle técnico del sitio está en [CLAUDE.md](CLAUDE.md) y el alcance del p
 - No mezclar tono de comunidad con tono de venta.
 - Cadencia: 2 publicaciones por semana en LinkedIn y 2 en Instagram.
 - Responder los comentarios dentro de la primera hora.
+
+## 7. Gestión del proyecto en Notion
+
+- [Hub del proyecto](https://app.notion.com/p/ff0a38bb7a6e831b9d1681565232b1da?v=975a38bb7a6e82b8b29e8861dea99a20)
+- [Base de datos de historias de usuario](https://app.notion.com/p/4a1a38bb7a6e83b3b53e815dbc20daab?v=408a38bb7a6e8234a503083455e4aef7)
+- [Solicitudes de funciones](https://app.notion.com/p/622a38bb7a6e8230a556013a3b4dcce2?v=f83a38bb7a6e8380a2f6881e5384795a)
