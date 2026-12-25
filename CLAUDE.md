@@ -154,7 +154,7 @@ El PRD exige WCAG 2.1 AA. Las 4 páginas pasan axe-core sin violaciones, en los 
 - Eventos actuales:
   - `clic_nav_seccion` (en el menú mobile lleva además `"location":"menu_mobile"`) y `clic_header_charlemos`
   - `clic_timeline_charlemos` (solo en sobre-mi, card "Hoy")
-  - `clic_rrss` con `{ red: linkedin|instagram|github|email, location: sobre_mi_bio }`: botones de redes debajo de la bio de sobre-mi. Las URLs son las mismas del footer; si cambia una, cambiala en los dos lugares.
+  - `clic_rrss` con `{ red: linkedin|instagram|github|email, location: sobre_mi_bio }`: botones de redes debajo de la bio de sobre-mi. Las URLs son las mismas del footer; si cambia una, cambiala en los dos lugares. El link `@bitacorait` bajo el nombre envía el mismo evento con `location: sobre_mi_nombre`.
   - `clic_hero_charlemos` y `clic_hero_servicios` (solo en index)
   - `clic_agendar_reunion`: botón "AGENDAR REUNIÓN" del CTA, que abre `https://calendar.notion.so/meet/sabrysanscaadas/bitacorait` en otra pestaña. Es la métrica de conversión del PRD. Todos los botones "Charlemos" también lo envían, además de su propio evento. Los modales de servicios usan el mismo evento con `location: modal_etapa_01|02|03`.
   - `clic_ver_detalle_etapa` con `{ etapa: 01|02|03 }`: botón "Ver detalle" de cada card de servicios.

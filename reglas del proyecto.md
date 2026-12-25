@@ -46,6 +46,9 @@ El detalle técnico del sitio está en [CLAUDE.md](CLAUDE.md) y el alcance del p
 
 ## 5. Reglas fijas del sitio
 
+- En el sitio, el nombre es **Sabrina Sanso**. `@bitacorait` es el usuario de Instagram: se asocia al perfil como analista funcional y no reemplaza al nombre.
+- Textos de los botones: "Charlemos" en el header, "Agendar 30 min sin costo" en el hero y "Agendar reunión" en los cierres y modales.
+- El sistema de diseño está en el [artifact bitacorait](https://claude.ai/artifact/8zRe5meUXCZdBrxcnYjuP2). Si una decisión cambia una regla, se actualiza ahí.
 - El único canal de contacto es la agenda de Notion Calendar. Sin formulario, quiz ni diagnóstico previo.
 - Los precios y el valor hora no se muestran ni se guardan en el repo.
 - El público se describe siempre como startups de software de 1 a 3 años.

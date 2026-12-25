@@ -6,6 +6,13 @@ Las versiones son 0.x porque el sitio todavía no está publicado. La 1.0.0 qued
 
 ---
 
+## Versión 0.19.0
+
+**Fecha de actualización:** 24 de diciembre de 2026
+
+- **Sobre Mí suma una línea bajo el nombre:** "Comparto mi día a día como analista funcional en Instagram: @bitacorait". El clic envía `clic_rrss` con `location: sobre_mi_nombre`.
+  - **Por qué:** el sitio se presenta como Sabrina Sanso, y así el usuario de Instagram queda asociado a su perfil como analista funcional.
+
 ## Versión 0.18.0
 
 **Fecha de actualización:** 24 de diciembre de 2026
