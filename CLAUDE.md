@@ -35,7 +35,7 @@ Las reglas de marca (identidad, voz, identidad visual y redes) están en [reglas
 | `index.html` | Inicio: hero con foto, problemas frecuentes "lo que suele pasar" (6 notas, rotuladas "Equipo" o "Producto"), "el puente técnico" antes/después (nota adhesiva y diagrama de flujo), CTA |
 | `servicios.html` | Sección `#servicios`: 3 etapas contratables por separado (Diagnóstico funcional, Documentación básica, Documentación complementaria), presentadas como hojas de un cuaderno con índice (ver JavaScript compartido), cada una con su plazo (72 hs hábiles, 2 y 4 semanas), su entregable y un botón "Ver detalle" que abre un modal (`<dialog>` nativo) con descripción, qué incluye, ejemplo y CTA a la agenda. Sección "Un caso real" (proyecto propio, como diagrama de clases: la regla, sus dos implementaciones y una nota con impacto y estado). CTA |
 | `politica-de-privacidad.html` | Política de privacidad (qué recolectan GA4 y Clarity, cookies, terceros, derechos según la Ley 25.326). Se enlaza desde el footer de todas las páginas. Sin JSON-LD ni CTA |
-| `sobre-mi.html` | Bio en `#sobre-mi` con `assets/perfil-sabrina.png`, línea de tiempo profesional en `#timeline-section` (2021–2025, más una card destacada "Hoy"). Sin CTA |
+| `sobre-mi.html` | Bio en `#sobre-mi` con `assets/perfil-sabrina.png`, línea de tiempo profesional en `#timeline-section` (2020–2025, con empresa, resultado y herramientas por etapa, más una card destacada "Hoy") y un bloque "Formación". Sin CTA |
 
 Las páginas se enlazan entre sí con rutas relativas a los `.html`. Inicio y Servicios tienen su propia sección CTA `#contacto`. Todos los botones "Charlemos" abren la agenda de Notion Calendar directo, en otra pestaña (no bajan a `#contacto`).
 
@@ -97,7 +97,7 @@ Los componentes del design system son de React. Acá se escriben en HTML con las
 
 ## JavaScript compartido
 
-`assets/js/sitio.js` se carga con `defer` en las 4 páginas y maneja el menú de celular, el tracking, la aparición de `.reveal`, un reemplazo para los modales en navegadores que no tienen `command` ni `closedby`, y el cuaderno de etapas de Servicios (índice, "Arrancar hoja" y contador). Sin JavaScript, las tres etapas se ven una debajo de la otra.
+`assets/js/sitio.js` se carga con `defer` en las 4 páginas y maneja el menú de celular, el tracking, la aparición de `.reveal`, un reemplazo para los modales en navegadores que no tienen `command` ni `closedby`, el cuaderno de etapas de Servicios (índice, "Arrancar hoja" y contador) y la línea de tiempo de Sobre Mí. Sin JavaScript, las tres etapas se ven una debajo de la otra.
 
 ## Animaciones
 
@@ -112,6 +112,7 @@ Los componentes del design system son de React. Acá se escriben en HTML con las
 - **Checklist:** con `data-anim="check"` (lo pone `checklist()` en las cards y en los modales), las casillas aparecen y se dibuja el tilde, en orden.
 - **Ganchitos:** la chinche (`ss-chinche`), el broche (`ss-broche`) y el clip (`ss-clip`) llevan `data-anim="gancho"` y se colocan como a mano al entrar en pantalla. En las notas del inicio van de a uno (`--turno`).
 - **Cuaderno:** al cambiar de etapa, la hoja se arranca y cae (0,75 s). Con "reducir movimiento", cambia sin animación.
+- **Línea de tiempo:** al entrar en pantalla, cada etapa de Sobre Mí dibuja su tramo, hace aparecer su punto y subraya sus números (`tl-*`, lo maneja `sitio.js`). Las tarjetas quedan quietas.
 - **Flecha del puente:** `.flecha-puente` hace fluir su línea punteada 4 veces.
 - **Hover:** los botones `bit-btn` se levantan 1px, la flecha `<span class="flecha">→</span>` avanza 3px y las tarjetas con `hover:border-acento` cambian el borde.
 

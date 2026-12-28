@@ -4,6 +4,7 @@
   - Seguimiento declarativo de eventos (GA4)
   - Aparición de secciones (.reveal)
   - Cuaderno de etapas de Servicios
+  - Línea de tiempo de Sobre Mí
   - Fallbacks progresivos para <dialog> (commandfor/command y closedby="any")
 */
 (() => {
@@ -130,6 +131,28 @@
     mostrar(0);
   };
 
+  // La línea se dibuja etapa por etapa al entrar en pantalla. Sin JavaScript se ve completa.
+  const initTrayectoria = () => {
+    const etapas = document.querySelectorAll(".timeline-item");
+    if (!etapas.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.filter((entry) => entry.isIntersecting).forEach((entry, turno) => {
+          entry.target.style.setProperty("--turno", turno);
+          entry.target.classList.replace("tl-espera", "tl-on");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    etapas.forEach((etapa) => {
+      etapa.classList.add("tl-espera");
+      observer.observe(etapa);
+    });
+  };
+
   const initDialogFallbacks = () => {
     if (!("commandForElement" in HTMLButtonElement.prototype)) {
       document.querySelectorAll("button[commandfor][command]").forEach((btn) => {
@@ -170,5 +193,6 @@
     initReveal();
     initDialogFallbacks();
     initCuaderno();
+    initTrayectoria();
   });
 })();

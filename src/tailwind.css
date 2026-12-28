@@ -527,3 +527,25 @@ li.ss-nota:nth-child(6){--turno:1.75s}
 .js-anim li.ss-nota>[data-anim].en-vista{animation-delay:var(--turno)}
 }
 @keyframes ss-clavar{0%{opacity:0;transform:translate(6px,-28px) scale(1.7);box-shadow:14px 24px 10px rgba(15,54,39,.18)}30%{opacity:1}65%{opacity:1;transform:translate(0,2px) scale(.85);box-shadow:0 1px 1px rgba(15,54,39,.45)}82%{transform:scale(1.08)}100%{opacity:1;transform:none;box-shadow:2px 4px 4px rgba(15,54,39,.35)}}
+
+/* Línea de tiempo de Sobre Mí. El estado oculto (.tl-espera) lo pone sitio.js. */
+.tl-tramo{position:absolute;left:19px;top:0;bottom:-48px;width:2px;background:var(--acento);transform-origin:top}
+.tl-tramo.tl-fin{bottom:calc(100% - 20px)}
+@media (min-width:768px){.tl-tramo{left:50%;margin-left:-1px}.tl-tramo.tl-fin{bottom:50%}}
+.tl-empresa{margin:0;font-size:14px;color:var(--texto-suave)}
+.tl-logro{margin:0;color:var(--titulo)}
+.tl-num{font-size:24px;font-weight:700;padding-bottom:2px;background:linear-gradient(var(--acento),var(--acento)) left bottom/100% 3px no-repeat}
+.tl-tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.tl-formacion{margin:40px auto 0;max-width:768px;border-top:1px solid var(--borde);padding-top:24px;display:grid;gap:8px}
+.tl-formacion h3,.tl-formacion p{margin:0}
+@media (prefers-reduced-motion:no-preference){
+.tl-espera .tl-tramo{transform:scaleY(0)}
+.tl-espera .tl-nodo{opacity:0;transform:scale(.4)}
+.tl-espera .tl-num{background-size:0 3px}
+.tl-on .tl-nodo{animation:tl-nodo .4s ease-out calc(var(--turno,0)*.5s) both}
+.tl-on .tl-tramo{animation:tl-tramo .8s ease-in-out calc(var(--turno,0)*.5s + .3s) both}
+.tl-on .tl-num{animation:tl-raya .6s ease-out calc(var(--turno,0)*.5s + .7s) both}
+}
+@keyframes tl-nodo{from{opacity:0;transform:scale(.4)}70%{transform:scale(1.2)}to{opacity:1;transform:none}}
+@keyframes tl-tramo{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes tl-raya{from{background-size:0 3px}to{background-size:100% 3px}}

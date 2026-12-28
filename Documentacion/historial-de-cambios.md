@@ -6,6 +6,15 @@ Las versiones son 0.x porque el sitio todavía no está publicado. La 1.0.0 qued
 
 ---
 
+## Versión 0.20.0
+
+**Fecha de actualización:** 28 de diciembre de 2026
+
+- **La trayectoria de Sobre Mí se completa con el CV:** cada etapa muestra rol, empresa, resultado y herramientas, las fechas arrancan en 2020 y se suma un bloque "Formación".
+  - **Por qué:** los resultados concretos dicen más que la lista de tareas.
+- **La línea de tiempo se dibuja al bajar por la página:** aparece cada punto y se subraya cada número. Las tarjetas quedan quietas.
+  - **Por qué:** destaca el recorrido sin animar secciones enteras.
+
 ## Versión 0.19.0
 
 **Fecha de actualización:** 24 de diciembre de 2026
