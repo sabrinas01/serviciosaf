@@ -511,3 +511,19 @@ header>div.max-w-max-width,footer>div.max-w-max-width{max-width:1120px}
 @keyframes ss-colocar{0%{opacity:0;transform:translate(12px,-32px) rotate(-18deg)}25%{opacity:1}55%{opacity:1;transform:translate(0,-10px) rotate(-3deg)}72%{transform:translate(0,3px)}84%{transform:translate(0,-1px) rotate(1deg)}100%{opacity:1;transform:none}}
 @keyframes ss-apretar{0%,58%{transform:scale(.5,1.15)}78%{transform:scale(1.1,.95)}100%{transform:none}}
 @keyframes ss-deslizar{0%{opacity:0;transform:translate(8px,-36px) rotate(16deg)}30%{opacity:1}72%{opacity:1;transform:translateY(4px) rotate(-2deg)}100%{opacity:1;transform:none}}
+.ss-chinche{position:absolute;top:8px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8FC3B4 0 2px,#367E6D 3px 7px,#0F3627 8px);box-shadow:2px 4px 4px rgba(15,54,39,.35);z-index:3;pointer-events:none}
+.ss-nota>.ss-clip{top:-24px;rotate:6deg}
+.ss-nota>.ss-clip.ss-izq{rotate:-8deg;transform:none}
+li.ss-nota:nth-child(1){--turno:0s}
+li.ss-nota:nth-child(2){--turno:.35s}
+li.ss-nota:nth-child(3){--turno:.7s}
+li.ss-nota:nth-child(4){--turno:1.05s}
+li.ss-nota:nth-child(5){--turno:1.4s}
+li.ss-nota:nth-child(6){--turno:1.75s}
+:has(>li.ss-nota){row-gap:32px}
+@media (prefers-reduced-motion:no-preference){
+.js-anim .ss-chinche:not(.en-vista){opacity:0}
+.js-anim .ss-chinche.en-vista{animation:ss-clavar .9s ease-out both}
+.js-anim li.ss-nota>[data-anim].en-vista{animation-delay:var(--turno)}
+}
+@keyframes ss-clavar{0%{opacity:0;transform:translate(6px,-28px) scale(1.7);box-shadow:14px 24px 10px rgba(15,54,39,.18)}30%{opacity:1}65%{opacity:1;transform:translate(0,2px) scale(.85);box-shadow:0 1px 1px rgba(15,54,39,.45)}82%{transform:scale(1.08)}100%{opacity:1;transform:none;box-shadow:2px 4px 4px rgba(15,54,39,.35)}}

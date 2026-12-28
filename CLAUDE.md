@@ -79,7 +79,7 @@ El sitio sigue el design system **bitacorait** (Manual de Marca v4.1): <https://
   - Las secciones van numeradas (`01`, `02`) en el antetítulo.
   - Las secciones alternan fondo de puntos (`bit-bg-puntos`) y fondo liso. Nunca va grilla detrás de una `bit-card`.
   - Hay como máximo una Terminal por página.
-- **Papelería:** notas (`ss-nota`, `ss-menta`), washi (`ss-foto`, solo en la foto), broche (`ss-broche`), clip (`ss-clip`), diagramas (`ss-diagrama`, `ss-uml`), cuaderno (`ss-cuaderno`) y pie (`ss-pie`). Están al final de `src/tailwind.css`, sin capa. Los ganchitos se usan poco: el paso de la nota suelta al diagrama es lo que tiene que destacarse.
+- **Papelería:** notas (`ss-nota`, `ss-menta`), washi (`ss-foto`, solo en la foto), chinche (`ss-chinche`), broche (`ss-broche`), clip (`ss-clip`), diagramas (`ss-diagrama`, `ss-uml`), cuaderno (`ss-cuaderno`) y pie (`ss-pie`). Están al final de `src/tailwind.css`, sin capa. Los ganchitos se usan poco: el paso de la nota suelta al diagrama es lo que tiene que destacarse.
   - El texto va alineado a la izquierda.
 
 Los componentes del design system son de React. Acá se escriben en HTML con las mismas clases, que están definidas en `@layer components` de `src/tailwind.css`:
@@ -110,7 +110,7 @@ Los componentes del design system son de React. Acá se escriben en HTML con las
   - Se dibuja de izquierda a derecha.
 - **Terminal:** con `data-anim="terminal"`, las líneas se "tipean" una por una. El cursor (`bit-term-cursor`) parpadea 4 veces al final.
 - **Checklist:** con `data-anim="check"` (lo pone `checklist()` en las cards y en los modales), las casillas aparecen y se dibuja el tilde, en orden.
-- **Ganchitos:** el broche (`ss-broche`) y el clip (`ss-clip`) llevan `data-anim="gancho"` y se colocan como a mano al entrar en pantalla.
+- **Ganchitos:** la chinche (`ss-chinche`), el broche (`ss-broche`) y el clip (`ss-clip`) llevan `data-anim="gancho"` y se colocan como a mano al entrar en pantalla. En las notas del inicio van de a uno (`--turno`).
 - **Cuaderno:** al cambiar de etapa, la hoja se arranca y cae (0,75 s). Con "reducir movimiento", cambia sin animación.
 - **Flecha del puente:** `.flecha-puente` hace fluir su línea punteada 4 veces.
 - **Hover:** los botones `bit-btn` se levantan 1px, la flecha `<span class="flecha">→</span>` avanza 3px y las tarjetas con `hover:border-acento` cambian el borde.
